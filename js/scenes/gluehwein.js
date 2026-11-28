@@ -145,6 +145,7 @@
       { t: 'Kann ich eine Zimtstange haben?', if: !has('zimt') && !f('gave_zimt'),
         run: async () => {
           await G.say('gerti', 'Nimm da oane aus’m Glasl, Schatzerl. Die san eh bloß zum Anschaun. Und zum Rumrühren. Und zum Anschaun.');
+          G.flag('zimt_from_gerti'); G.give('zimt'); // direkt in den Rucksack, das Glas ist danach nicht mehr benutzbar
         } },
       { t: 'Wohin führt eigentlich das lange orange Kabel?', if: f('cable_seen') || f('cheat_suspected'),
         run: async () => {
@@ -174,6 +175,8 @@
   const gertiItems = {
     kaugummi: async () => {
       if (f('tap_fixed')) return;
+      // erst nach dem ersten Gespräch mit Gerti
+      if (!f('met_gerti')) { await G.say('fini', 'Ich kann doch nicht einfach ungefragt an fremden Glühweinkesseln rumkleben. Erst mal Hallo sagen.'); return; }
       await G.say('fini', 'Darf ich mal? Ich hab da was. Es ist... gebraucht.');
       await G.say('fini', '*kau* *kau* *schmatz*... Und rein damit in den Hahn!');
       G.flag('tap_fixed'); G.take('kaugummi');
@@ -244,7 +247,7 @@
           'Und: „Tassenpfand 3 €“. Gut zu wissen.'] },
         { name: 'Tassenregal', r: [336, 214, 260, 130], walk: [470, 610], look: 'Lauter Tassen. Rot, grün, blau. Gerti hat mehr Tassen als ich Socken. Und ich hab viele Socken. Einzelne.' },
         { name: 'Bärenschild', r: [440, 50, 400, 90], walk: [640, 610], look: '„Zum glühenden Bären“. Ein Bär, der glüht. Ich hoffe, das ist nur Werbung.' },
-        { name: 'Zimtglas', r: [396, 398, 62, 76], walk: [430, 612],
+        !f('zimt_from_gerti') && { name: 'Zimtglas', r: [396, 398, 62, 76], walk: [430, 612],
           look: 'Ein Glas voller Zimtstangen. Es duftet nach Weihnachten. Und ein bisschen nach Gertis Strickmütze.',
           use: async () => {
             if (has('zimt') || f('gave_zimt')) { await G.say('fini', 'Eine Zimtstange reicht. Ich will Gerti nicht ausrauben. Nur ein kleines bisschen.'); return; }
