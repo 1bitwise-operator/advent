@@ -162,7 +162,7 @@
         } },
       { t: 'Wissen Sie was über das Schlittenrennen?', once: 'asked_gerti_race',
         run: async () => {
-          await G.say('gerti', 'Des Kufen-Gaudi? Der Wimmer Schorsch is Rennleiter. Der kennt die Satzung auswendig. Von 1953!');
+          await G.say('gerti', 'Die Kufen-Gaudi? Der Wimmer Schorsch is Rennleiter. Der kennt die Satzung auswendig. Von 1953!');
           await G.say('gerti', 'Letztes Jahr hat er an Buam disqualifiziert, weil sei Mütze ned „ortsüblich“ war.');
           await G.say('fini', 'Was ist eine ortsübliche Mütze?');
           await G.say('gerti', 'Des woaß bloß der Wimmer. Und der verrät’s ned.');

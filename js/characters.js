@@ -357,7 +357,7 @@
       `<circle cx="${f(ws * 0.12)}" cy="${f(shY + r * 1.2)}" r="4" fill="#ffd36e" stroke="${OL}" stroke-width="1.5"/><circle cx="${f(ws * 0.12)}" cy="${f(shY + r * 1.9)}" r="4" fill="#ffd36e" stroke="${OL}" stroke-width="1.5"/>`,
   });
 
-  // ---- Frau Fairhuber, Fairkehrte-Laden ----
+  // ---- Frau Fairhuber, Weltladen „Fairkehrte“ ----
   C.fairhuber = () => C.person({
     h: 292, r: 40, ws: 42, wh: 40, belly: 4,
     skin: '#e9be98', top: '#c2603a', pants: '#5b6b3a', shoes: '#6b4128',

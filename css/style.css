@@ -389,3 +389,7 @@ body {
 
 /* Rückfrage „Neues Spiel“ im Pause-Menü */
 #menu-confirm .confirm-note { margin: 0 0 1cqw; font-size: 1.5cqw; opacity: .8; }
+
+/* Intro-Hinweis: Rucksackleiste leuchtet kurz auf */
+#inventory.pulse-inv { animation: pulseInv 1s ease-in-out 3; border-radius: 1cqw; }
+@keyframes pulseInv { 50% { box-shadow: 0 0 0 .3cqw #ffd36e, 0 0 2cqw .6cqw rgba(255, 211, 110, .75); background: rgba(255, 211, 110, .18); } }

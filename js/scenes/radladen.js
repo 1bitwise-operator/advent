@@ -1,4 +1,4 @@
-/* Szene: Die stillgelegte Radlwerkstatt über dem Fairkehrte-Laden */
+/* Szene: Die stillgelegte Radlwerkstatt über dem Weltladen */
 (function () {
   'use strict';
   const OL = A.OL;
@@ -149,7 +149,7 @@
   async function partsLeft() {
     const left = [];
     if (!f('gave_schluessel')) left.push('mei Kufenschlüssel – den hat d’Gerti an der Glühweinbude');
-    if (!f('gave_kerze')) left.push('a Bienenwachskerze – gibt’s drunten in der Fairkehrte');
+    if (!f('gave_kerze')) left.push('a Bienenwachskerze – gibt’s drunten im Weltladen');
     if (!f('gave_zimt')) left.push('a Zimtstang’');
     if (!left.length) return;
     await G.say('gustl', 'Was no fehlt: ' + left.join(', und ') + '.');
@@ -165,7 +165,7 @@
       await G.say('fini', 'Juli-Fini war sehr vorausschauend. Leider auch sehr vergesslich.');
       await G.say('gustl', 'Dei „Blitzbirne“ is fast fertig. Da auf der Werkbank. I bräucht bloß no drei Sachen:');
       await G.say('gustl', 'Erstens mei Kufenschlüssel. Den hab i der Glühwein-Gerti g’liehen, für ihren tropfenden Hahn.');
-      await G.say('gustl', 'Zweitens a Bienenwachskerze. Für mei Geheimwachs. Gibt’s drunten in der Fairkehrte.');
+      await G.say('gustl', 'Zweitens a Bienenwachskerze. Für mei Geheimwachs. Gibt’s drunten im Weltladen.');
       await G.say('gustl', 'Und drittens a Zimtstang’.');
       await G.say('fini', 'Zimt? Für einen SCHLITTEN?');
       await G.say('gustl', 'Wachs mit Zimt! Altes Rezept von meim Vater. Macht die Kufen schnell. Und riecht nach Weihnachten.');
@@ -191,9 +191,9 @@
           await G.say('gustl', '2009 hab i aufg’hört. Offiziell.');
           await G.say('gustl', 'Aber a Radlmechaniker hört nie richtig auf. Er schraubt halt nur no für sich. Und für vergessliche Madln.');
         } },
-      { t: 'Kennen Sie das Kufen-Gaudi von früher?', once: 'asked_history_gustl',
+      { t: 'Kennen Sie die Kufen-Gaudi von früher?', once: 'asked_history_gustl',
         run: async () => {
-          await G.say('gustl', 'Mei Vater, der Alois, hat des allererste g’wonnen. 1953, im selben Jahr, wo Grafing Stadt worden is.');
+          await G.say('gustl', 'Mei Vater, der Alois, hat die allererste g’wonnen. 1953, im selben Jahr, wo Grafing Stadt worden is.');
           await G.say('gustl', 'Mit am selbstgebauten Schlitten. Und mit Zimtwachs, logisch.');
           await G.say('gustl', 'I hab leider koa Foto mehr davon. Irgendwann verschlampt. Vielleicht hat’s der Taubenvater vom Kircherl, der hat damals ois aufg’hängt.');
           G.flag('know_foto');
@@ -297,7 +297,7 @@
           look: 'Gustl Speichl. Groß, dünn, freundlich, mit Hut. Er hat Hände, die aussehen, als könnten sie aus einer Gabel ein Fahrrad bauen.',
           use: gustlTalk,
           items: gustlItems },
-        { name: 'Treppe runter zur Fairkehrte', p: [40, 600, 180, 600, 150, 690, 0, 690, 0, 640], walk: [220, 650], exit: { to: 'fairkehrt', x: 1252, y: 198, face: -1 } },
+        { name: 'Treppe runter zum Weltladen', p: [40, 600, 180, 600, 150, 690, 0, 690, 0, 640], walk: [220, 650], exit: { to: 'fairkehrt', x: 1252, y: 198, face: -1 } },
       ];
     },
   };

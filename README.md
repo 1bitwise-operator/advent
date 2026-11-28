@@ -6,7 +6,7 @@ Ein kleines, winterliches **Point-and-Click-Adventure** für Jugendliche und Erw
 
 ## Worum geht's?
 
-Grafing bei München, Advent. Auf dem Marktplatz duftet der Christkindlmarkt, und um 16 Uhr steigt am Bärenbuckel das **73. Grafinger Kufen-Gaudi**. Fini Brandl (15, gut gelaunt, hilfsbereit, neugierig – und ziemlich chaotisch) will unbedingt die Goldene Kufe gewinnen.
+Grafing bei München, Advent. Auf dem Marktplatz duftet der Christkindlmarkt, und um 16 Uhr steigt am Bärenbuckel die **73. Grafinger Kufen-Gaudi**. Fini Brandl (15, gut gelaunt, hilfsbereit, neugierig – und ziemlich chaotisch) will unbedingt die Goldene Kufe gewinnen.
 
 Blöd nur: Sie weiß nicht mehr, wo ihr Schlitten ist. Angemeldet ist sie auch nicht – und das geht laut Satzung von 1953 nur per Brieftaube. Außerdem fehlt ihr ein Handschuh, ein Helm … und irgendwas stimmt mit dem Hightech-Schlitten von Konstantin Protzinger nicht.
 

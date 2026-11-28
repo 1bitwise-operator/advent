@@ -182,7 +182,7 @@
       await G.say('fini', 'Ich bräuchte den Schlüssel zum Taubenschlag. Für eine Nachmeldung per Brieftaube.');
     } else {
       await G.say('fini', 'Hm... Ich weiß noch nicht. Ich hab bestimmt was vergessen.');
-      await G.say('gloeckl', 'Dann nimm einfach den hier mit. Den Schlüssel zum Taubenschlag. Den braucht jeder irgendwann fürs Kufen-Gaudi.');
+      await G.say('gloeckl', 'Dann nimm einfach den hier mit. Den Schlüssel zum Taubenschlag. Den braucht jeder irgendwann für die Kufen-Gaudi.');
     }
     await G.say('gloeckl', 'Da, nimm den Schlüssel. Und grüß mir den Gurrbert!');
     G.give('schluessel_taube');

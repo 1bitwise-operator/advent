@@ -213,7 +213,7 @@
         run: async () => {
           await G.say('resi', 'Dei Schlitten? Ja Moment... Im Juli bist du mit am Schlitten unterm Arm über’n Marktplatz g’rannt. Im JULI.');
           await G.say('resi', 'Mir ham uns alle g’wundert. Die Frau Ohmeier hat an Hitzeschlag vermutet.');
-          await G.say('resi', 'Rauf bist zum Speichl Gustl, in die alte Radlwerkstatt über’m Fairkehrte-Laden. „Kufen-Tuning!“ hast g’rufen.');
+          await G.say('resi', 'Rauf bist zum Speichl Gustl, in die alte Radlwerkstatt über’m Weltladen. „Kufen-Tuning!“ hast g’rufen.');
           await G.say('fini', 'Kufen-Tuning... Im Juli... Das klingt leider sehr nach mir.');
           G.flag('resi_told_sled');
           await G.say('resi', 'Und, bist überhaupt ang’meldet fürs Rennen? Der Wimmer is da streng wie a Finanzamt.');
@@ -259,7 +259,7 @@
         } },
       { t: 'Seit wann gibt es den Kreitmampf eigentlich?', once: 'asked_history',
         run: async () => {
-          await G.say('resi', 'Seit 1897! Erst Bäckerei, dann Café. Und seit 1953 offizieller Krapfen-Lieferant vom Kufen-Gaudi.');
+          await G.say('resi', 'Seit 1897! Erst Bäckerei, dann Café. Und seit 1953 offizieller Krapfen-Lieferant von der Kufen-Gaudi.');
           await G.say('resi', 'Der Sieger kriegt die Goldene Kufe. Und der Letzte an Krapfen. Zum Trost.');
           await G.say('fini', 'Hm. Eigentlich gewinnt man da beides.');
         } },
@@ -317,7 +317,7 @@
             geld: async () => { await G.say('resi', 'Behalt’s, Fini. Heut is ois aufs Haus. ...Außer des, was was kost’.'); },
             tasse: async () => { await G.say('resi', 'A Glühweintass’n? Die nimmt d’Gerti z’ruck, an der Glühweinbude. Da gibt’s Pfand!'); },
             lebkuchen: async () => { await G.say('resi', 'Den bringst der Ohmeier, gell? Ned dass’d den unterwegs aufisst.'); },
-            foto: async () => { await G.say('resi', '1953! Des is der alte Speichl, der Vater vom Gustl! Der hat damals des erste Kufen-Gaudi g’wonnen. Zeig’s dem Gustl, der freut si!'); },
+            foto: async () => { await G.say('resi', '1953! Des is der alte Speichl, der Vater vom Gustl! Der hat damals die erste Kufen-Gaudi g’wonnen. Zeig’s dem Gustl, der freut si!'); },
             pokal: async () => { await G.say('resi', 'Die Goldene Kufe! Fini!! Jetzt kriagst dei Brezn!'); },
             '*': async () => { await G.say('resi', 'Fini, i bin Bäckerin, ned des Fundbüro. Obwohl... manchmal schon.'); },
           } },

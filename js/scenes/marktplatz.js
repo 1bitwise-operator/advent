@@ -53,7 +53,25 @@
       s += `<path d="M${tx + 5},458 h18 M${tx + 5},468 h14 M${tx + 5},478 h18 M${tx + 5},488 h10" stroke="#fff" stroke-width="1.6" opacity=".75"/>`;
     }
     // Tür
-    s += A.door(x + w / 2 - 28, 442, 56, base - 442, { color: '#4a2c1b', glass: true, lit: true, arch: false });
+    // Glas-Schiebetür (zwei Flügel, leicht überlappend, Sensor oben, Laufschiene unten)
+    {
+      const dw = 64, dx = x + w / 2 - dw / 2, dt = 440, dh = base - dt;
+      s += `<rect x="${dx - 5}" y="${dt - 5}" width="${dw + 10}" height="${dh + 5}" fill="#5f6672" stroke="${OL}" stroke-width="3"/>`;
+      s += `<rect x="${dx}" y="${dt}" width="${dw}" height="${dh}" fill="url(#gWinLit)"/>`;
+      // Blick ins Café: Theke und warme Lampe
+      s += `<rect x="${dx + 4}" y="${dt + 48}" width="${dw - 8}" height="10" fill="#a8744a" opacity=".7"/><circle cx="${dx + dw / 2}" cy="${dt + 14}" r="6" fill="#fff3c4" opacity=".8"/>`;
+      // zwei Glasflügel
+      const half = dw / 2 + 3;
+      s += `<rect x="${dx}" y="${dt}" width="${half}" height="${dh}" fill="#dff1ff" fill-opacity=".22" stroke="#aeb6c0" stroke-width="3"/>`;
+      s += `<rect x="${dx + dw - half}" y="${dt + 1}" width="${half}" height="${dh - 1}" fill="#dff1ff" fill-opacity=".16" stroke="#aeb6c0" stroke-width="3"/>`;
+      s += `<path d="M${dx + half - 6},${dt + 30} V${dt + 58} M${dx + dw - half + 6},${dt + 30} V${dt + 58}" stroke="#d7dde4" stroke-width="3" stroke-linecap="round"/>`;
+      // Spiegelungen und Sicherheitsstreifen
+      s += `<path d="M${dx + 6},${dt + 26} l14,-14 M${dx + 6},${dt + 40} l22,-22 M${dx + dw - 22},${dt + 62} l14,-14" stroke="#fff" stroke-width="3" opacity=".55" stroke-linecap="round"/>`;
+      s += `<path d="M${dx + 4},${dt + 44} H${dx + dw - 4}" stroke="#fff" stroke-width="3" stroke-dasharray="4 4" opacity=".75"/>`;
+      // Sensor über der Tür und Laufschiene
+      s += `<rect x="${dx + dw / 2 - 14}" y="${dt - 15}" width="28" height="9" rx="2" fill="#3a3f4a" stroke="${OL}" stroke-width="1.5"/><circle cx="${dx + dw / 2 + 8}" cy="${dt - 10.5}" r="1.8" fill="#ff5a4a"/>`;
+      s += `<path d="M${dx - 5},${base} H${dx + dw + 5}" stroke="#9aa3ad" stroke-width="4"/>`;
+    }
     // Zwei verschneite Sonnenschirme
     for (const ux of [x + 118, x + w - 118]) {
       s += `<path d="M${ux},404 V${base}" stroke="${OL}" stroke-width="5"/><path d="M${ux},404 V${base}" stroke="#9aa3ad" stroke-width="2.5"/>`;
@@ -262,15 +280,15 @@
           look: ['Brezn, Krapfen, Nussschnecken...', 'Ich darf da nicht zu lange reinschauen, sonst vergess ich, was ich eigentlich wollte.', '...was wollte ich eigentlich?'] },
         { name: 'Schaufenster Kreitmampf', r: [684, 420, 152, 92], walk: [760, 585],
           look: 'Ein Schaufenster voller Gebäck. Mein Magen macht Geräusche wie ein Schneepflug.' },
-        { name: 'Bäckerei & Café Kreitmampf', r: [608, 400, 64, 122], walk: [640, 580], exit: { to: 'baeckerei', x: 1120, y: 660, face: -1 },
+        { name: 'Bäckerei & Café Kreitmampf', r: [602, 410, 76, 112], walk: [640, 580], exit: { to: 'baeckerei', x: 1120, y: 660, face: -1 },
           look: 'Die Tür zum Kreitmampf. Aus dem Spalt riecht es nach frischen Brezn. Und nach Klatsch und Tratsch.' },
-        { name: 'Schaufenster Fairkehrte', r: [940, 390, 186, 118], walk: [1030, 585],
-          look: 'Der Fairkehrte-Laden. Kaffee, Schokolade, Kerzen – alles fair gehandelt. Sogar das Schaufenster wirkt irgendwie gerecht.' },
+        { name: 'Schaufenster vom Weltladen', r: [940, 390, 186, 118], walk: [1030, 585],
+          look: 'Der Weltladen. Kaffee, Schokolade, Kerzen – alles fair gehandelt. Sogar das Schaufenster wirkt irgendwie gerecht.' },
         { name: 'Kreidetafel', r: [1192, 450, 92, 102], walk: [1170, 600], look: ['„Heute fair: Kerzen!“', 'Was heute wohl unfair ist?'] },
-        { name: 'Fairkehrte-Laden', r: [1134, 400, 60, 125], walk: [1164, 582], exit: { to: 'fairkehrt', x: 170, y: 660, face: 1 },
-          look: 'Fairkehrte – der Weltladen. Über dem Laden war früher eine Radlwerkstatt, glaub ich.' },
+        { name: 'Weltladen', r: [1134, 400, 60, 125], walk: [1164, 582], exit: { to: 'fairkehrt', x: 170, y: 660, face: 1 },
+          look: 'Der Fairkehrte Weltladen. Über dem Laden war früher eine Radlwerkstatt, glaub ich.' },
         { name: 'Mariensäule', r: [282, 156, 72, 400], walk: [318, 590],
-          look: ['Die Mariensäule. Steht hier seit 1923 und hat schon jedes Kufen-Gaudi gesehen.', 'Wenn sie reden könnte, würde sie wahrscheinlich sagen: „Fini, du hast deinen Schlitten vergessen.“'],
+          look: ['Die Mariensäule. Steht hier seit 1923 und hat schon jede Kufen-Gaudi gesehen.', 'Wenn sie reden könnte, würde sie wahrscheinlich sagen: „Fini, du hast deinen Schlitten vergessen.“'],
           use: async () => { await G.say('fini', 'Draufklettern? Damit ich das ganze Rennen von oben sehe? ... Nein. Ich will mitfahren, nicht zuschauen.'); } },
         { name: 'Christbaum', p: [884, 240, 1026, 560, 742, 560], walk: [884, 590],
           look: ['Der Christbaum vom Marktplatz. Wunderschön.', 'Und definitiv zu groß für jedes Wohnzimmer in Grafing. Ich hab gefragt. Mehrmals.'],

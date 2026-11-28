@@ -144,7 +144,7 @@
   async function fairhuberTalk() {
     if (!f('met_fairhuber')) {
       G.flag('met_fairhuber');
-      await G.say('fairhuber', 'Hallo Fini! Willkommen in der Fairkehrte! Hier ist alles fair. Sogar die Preise. Na ja. Fast.');
+      await G.say('fairhuber', 'Hallo Fini! Willkommen im Fairkehrte Weltladen! Hier ist alles fair. Sogar die Preise. Na ja. Fast.');
     }
     await G.talk('fairhuber', () => [
       { t: 'Was ist eigentlich da oben, über dem Laden?', if: !f('met_gustl'),

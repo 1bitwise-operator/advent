@@ -54,7 +54,7 @@
     },
     formular: {
       name: 'Nachmeldeformular',
-      desc: '„Nachmeldung zum 73. Grafinger Kufen-Gaudi. Zustellung ausschließlich per Brieftaube (§ 4).“ Noch leer. Wie mein Kopf, wenn mich jemand nach meiner Telefonnummer fragt.',
+      desc: '„Nachmeldung zur 73. Grafinger Kufen-Gaudi. Zustellung ausschließlich per Brieftaube (§ 4).“ Noch leer. Wie mein Kopf, wenn mich jemand nach meiner Telefonnummer fragt.',
       icon: ic(`<path d="M20,10 H52 L62,20 V70 H20 Z" fill="#fffaf0"/><path d="M52,10 V20 H62" fill="#e9dcc4"/><path d="M28,30 H54 M28,40 H54 M28,50 H44" stroke-width="2" opacity=".5"/><path d="M28,60 H50" stroke="#d63a3a" stroke-width="2"/>`),
     },
     formular_voll: {

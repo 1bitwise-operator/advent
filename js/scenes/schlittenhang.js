@@ -1,4 +1,4 @@
-/* Szene: Schlittenhang am Bärenbuckel – Start des Kufen-Gaudis */
+/* Szene: Schlittenhang am Bärenbuckel – Start der Kufen-Gaudi */
 (function () {
   'use strict';
   const OL = A.OL;
@@ -16,13 +16,37 @@
   }
 
   function town() {
+    // Silhouette von Grafing: erst alles mit Kontur, dann dieselben Flächen ohne Kontur darüber –
+    // so bleibt nur der Außenumriss, keine Striche innerhalb der Silhouette
+    const roofs = [[0, 430], [40, 400], [80, 420], [120, 380], [170, 410], [230, 370], [280, 400], [330, 390], [360, 420]];
+    const houses = `M${roofs.map((p) => p.join(',')).join(' L')} L360,470 L0,470 Z`;
+    const shapes = [
+      [houses, '#6b5f95'],
+      ['M170,410 V270 H204 V410 Z', '#7d71a8'], // Kirchturm St. Ägidius
+      ['M160,272 L187,200 L214,272 Z', '#5d528a'], // Turmhelm
+      ['M260,400 V330 h22 v-14 a10,10 0 0 1 20,0 v14 V400 Z', '#7d71a8'], // kleiner Turm
+    ];
     let s = '';
-    s += `<path d="M0,430 L40,400 L80,420 L120,380 L170,410 L230,370 L280,400 L330,390 L360,420 L360,470 L0,470 Z" fill="#6b5f95" stroke="${OL}" stroke-width="2"/>`;
-    // Kirchturm St. Ägidius
-    s += `<rect x="170" y="270" width="34" height="140" fill="#7d71a8" stroke="${OL}" stroke-width="2.5"/><path d="M160,272 L187,200 L214,272 Z" fill="#5d528a" stroke="${OL}" stroke-width="2.5"/><circle cx="187" cy="300" r="8" fill="#ffe9a6"/>`;
-    s += `<path d="M260,380 V330 h22 v-14 a10,10 0 0 1 20,0 v14 h0 V380" fill="#7d71a8" stroke="${OL}" stroke-width="2"/>`;
+    for (const [d] of shapes) s += `<path d="${d}" fill="#6b5f95" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>`;
+    for (const [d, c] of shapes) s += `<path d="${d}" fill="${c}"/>`;
+    s += `<circle cx="187" cy="300" r="8" fill="#ffe9a6"/>`;
+    // Fensterlichter nur innerhalb der Häuser-Silhouette
+    const topAt = (x) => {
+      for (let i = 0; i < roofs.length - 1; i++) {
+        const [x0, y0] = roofs[i], [x1, y1] = roofs[i + 1];
+        if (x >= x0 && x <= x1) return y0 + (y1 - y0) * (x - x0) / (x1 - x0);
+      }
+      return 470;
+    };
     const r = A.rng(17);
-    for (let i = 0; i < 30; i++) s += `<rect x="${(r() * 350).toFixed(0)}" y="${(395 + r() * 70).toFixed(0)}" width="5" height="6" fill="#ffd36e" opacity="${(0.5 + r() * 0.5).toFixed(2)}"/>`;
+    let n = 0, guard = 0;
+    while (n < 30 && guard++ < 400) {
+      const x = 6 + r() * 344, y = 396 + r() * 64;
+      if (x > 164 && x < 210) continue; // nicht über dem Kirchturm
+      if (y < topAt(x) + 7 || y > 462 || y < topAt(x + 5) + 7) continue;
+      s += `<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="5" height="6" fill="#ffd36e" opacity="${(0.5 + r() * 0.5).toFixed(2)}"/>`;
+      n++;
+    }
     return s;
   }
 
@@ -119,13 +143,13 @@
   }
 
   function zeitnehmer() {
-    let s = '';
+    let s = '<g transform="translate(100,0)">'; // etwas nach rechts, damit Konstantin die Uhr nicht verdeckt
     // Zeitnehmer-Tisch
     s += `<rect x="960" y="560" width="120" height="12" fill="#a8744a" stroke="${OL}" stroke-width="3"/><path d="M970,572 V612 M1070,572 V612" stroke="${OL}" stroke-width="5"/>`;
     s += `<rect x="962" y="526" width="64" height="34" rx="4" fill="#2f3440" stroke="${OL}" stroke-width="2"/><rect x="968" y="532" width="52" height="20" fill="#7cf0a0"/>` + A.text(994, 548, "00:00", { fs: 15, fill: OL, font: "Courier New, monospace", maxw: 48 });
     s += `<path d="M1030,560 h20 l-2,-20 h-16 Z" fill="#fff" stroke="${OL}" stroke-width="2"/><path class="steam" d="M1040,532 q-6,-10 0,-18" stroke="#fff" stroke-width="3" fill="none"/>`;
     s += `<path d="M1050,556 q14,-10 26,-2 q-6,8 -26,2 Z" fill="#e9b07a" stroke="${OL}" stroke-width="2"/>`;
-    return s;
+    return s + '</g>';
   }
 
   function turboKufe(st) {
@@ -299,7 +323,7 @@
     await G.say('wimmer', 'ACHTUNG, ACHTUNG! HIER SPRICHT DIE RENNLEITUNG!');
     await G.say('fini', 'Ich steh direkt neben Ihnen.');
     await G.say('wimmer', 'Des Megafon is aus Prinzip an. Was willst, Madl?');
-    await G.say('fini', 'Ich will beim Kufen-Gaudi mitfahren! Fini Brandl!');
+    await G.say('fini', 'Ich will bei der Kufen-Gaudi mitfahren! Fini Brandl!');
     await G.say('wimmer', '*blätter* Brandl... Brandl... Steht ned auf der Liste.');
     await G.say('fini', 'Ich wollte mich... jetzt anmelden?');
     await G.say('wimmer', 'Anmeldeschluss war gestern. Nachmeldung nur nach Paragraph 4 der Satzung von 1953:');
@@ -471,7 +495,7 @@
     const r = A.rng(4);
     for (let i = 0; i < 60; i++) conf += `<rect x="${(r() * 1280).toFixed(0)}" y="${(r() * 400).toFixed(0)}" width="8" height="14" fill="${['#d63a3a', '#ffd36e', '#2f8f8b', '#9cff3a', '#7b3fa0'][i % 5]}" transform="rotate(${(r() * 180).toFixed(0)})" class="steam s${1 + (i % 3)}" opacity=".9"/>`;
     document.getElementById('layer-fg').insertAdjacentHTML('beforeend', conf);
-    await G.say('wimmer', 'ZIEEEEL!!! Siegerin des 73. Grafinger Kufen-Gaudi: Startnummer 13 – FINI BRANDL!');
+    await G.say('wimmer', 'ZIEEEEL!!! Siegerin der 73. Grafinger Kufen-Gaudi: Startnummer 13 – FINI BRANDL!');
     await G.say('wimmer', 'Zweiter: Protzinger. Mit Abstand. Und ohne Motor.');
     // Siegerehrung
     sc.noPlayer = false;
@@ -638,7 +662,7 @@
         { name: 'Ziel', r: [168, 458, 146, 166], walk: [680, 650], look: 'Da unten ist das Ziel. Da will ich hin. Als Erste. Und möglichst auf dem Schlitten, nicht daneben.' },
         { name: 'Start-Banner', r: [640, 262, 240, 112], walk: [730, 640], look: '„START · 73. Kufen-Gaudi“. Mir wird ganz kribbelig. Das könnte Aufregung sein. Oder Hunger.' },
         (f('pigeon_sent') || f('won')) && { name: 'Gurrbert', r: [618, 228, 50, 46], walk: [680, 640], look: 'Gurrbert sitzt auf dem Startpfosten. Mit einer kleinen roten Mütze. Woher hat er die?! Tauben haben Geheimnisse.' },
-        { name: 'Zeitnehmer-Tisch', r: [956, 520, 130, 60], walk: [1000, 650], look: 'Eine Stoppuhr, ein Tee und eine halbe Leberkässemmel. Das Equipment der Rennleitung.' },
+        { name: 'Zeitnehmer-Tisch', r: [1056, 520, 130, 60], walk: [1100, 650], look: 'Eine Stoppuhr, ein Tee und eine halbe Leberkässemmel. Das Equipment der Rennleitung.' },
         { name: 'Tannen', r: [1000, 220, 280, 340], walk: [1150, 650], look: 'Tannen mit Schneehauben. Wie Christbäume, die sich noch nicht entschieden haben.' },
         { name: 'TurboKufe X', r: [980, 630, 200, 70], walk: [1120, 690],
           look: () => f('cheat_exposed') ? 'Die TurboKufe X. Jetzt ohne Motor. Der liegt traurig daneben im Schnee. Ein Schlitten mit Trennungsschmerz.'

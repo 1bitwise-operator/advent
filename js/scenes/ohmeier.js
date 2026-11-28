@@ -17,14 +17,6 @@
     for (let i = 0; i < 26; i++) for (let j = 0; j < 6; j++) s += `<path d="M${i * 50 + 36},${50 + j * 90} l6,-10 l6,10 l-6,10 Z" fill="#d6a7c0" opacity=".6"/>`;
     // Stuckleiste
     s += `<rect x="0" y="0" width="1280" height="46" fill="#f8eef4" stroke="${OL}" stroke-width="3"/><path d="M0,46 H1280" stroke="#c9a227" stroke-width="5"/>`;
-    // Kronleuchter
-    s += `<g transform="translate(700,46)">${A.glow(0, 70, 140, 'gWarm', 0.7)}
-      <path d="M0,0 V30" stroke="${OL}" stroke-width="3"/>
-      <path d="M-80,60 Q0,110 80,60" fill="none" stroke="#c9a227" stroke-width="6"/><path d="M-80,60 Q0,110 80,60" fill="none" stroke="${OL}" stroke-width="1.5"/>
-      <ellipse cx="0" cy="40" rx="20" ry="12" fill="#e8c35a" stroke="${OL}" stroke-width="2.5"/>
-      ${[-80, -40, 0, 40, 80].map((x) => `<rect x="${x - 4}" y="${x === 0 ? 72 : 46 + Math.abs(x) * 0.2}" width="8" height="16" fill="#fff" stroke="${OL}" stroke-width="2"/><path class="flicker" d="M${x},${x === 0 ? 70 : 44 + Math.abs(x) * 0.2} q-5,-8 0,-14 q5,6 0,14" fill="#ffd36e" stroke="${OL}" stroke-width="1.5"/>`).join('')}
-      ${[-60, -20, 20, 60].map((x) => `<path d="M${x},${74 + (Math.abs(x) < 30 ? 10 : 0)} l-5,10 l5,10 l5,-10 Z" fill="#dff4ff" stroke="${OL}" stroke-width="1.5"/>`).join('')}
-    </g>`;
     // Schaufenster (von innen) links
     s += `<rect x="40" y="110" width="330" height="410" fill="#3d4d7a" stroke="${OL}" stroke-width="5"/>`;
     s += `<rect x="40" y="110" width="330" height="410" fill="url(#gCool)" opacity=".8"/>`;
@@ -51,6 +43,14 @@
     // Spiegel
     s += `<rect x="560" y="120" width="140" height="300" rx="70" fill="#c9a227" stroke="${OL}" stroke-width="4"/><rect x="574" y="134" width="112" height="272" rx="56" fill="#dcefff" stroke="${OL}" stroke-width="3"/>`;
     s += `<path d="M600,170 l40,-24 M600,210 l60,-36" stroke="#fff" stroke-width="7" opacity=".7"/>`;
+    // Kronleuchter (vor dem Spiegel)
+    s += `<g transform="translate(700,46)">${A.glow(0, 70, 140, 'gWarm', 0.7)}
+      <path d="M0,0 V30" stroke="${OL}" stroke-width="3"/>
+      <path d="M-80,60 Q0,110 80,60" fill="none" stroke="#c9a227" stroke-width="6"/><path d="M-80,60 Q0,110 80,60" fill="none" stroke="${OL}" stroke-width="1.5"/>
+      <ellipse cx="0" cy="40" rx="20" ry="12" fill="#e8c35a" stroke="${OL}" stroke-width="2.5"/>
+      ${[-80, -40, 0, 40, 80].map((x) => `<rect x="${x - 4}" y="${x === 0 ? 72 : 46 + Math.abs(x) * 0.2}" width="8" height="16" fill="#fff" stroke="${OL}" stroke-width="2"/><path class="flicker" d="M${x},${x === 0 ? 70 : 44 + Math.abs(x) * 0.2} q-5,-8 0,-14 q5,6 0,14" fill="#ffd36e" stroke="${OL}" stroke-width="1.5"/>`).join('')}
+      ${[-60, -20, 20, 60].map((x) => `<path d="M${x},${74 + (Math.abs(x) < 30 ? 10 : 0)} l-5,10 l5,10 l5,-10 Z" fill="#dff4ff" stroke="${OL}" stroke-width="1.5"/>`).join('')}
+    </g>`;
     // Kleiderständer
     s += `<path d="M760,190 H1180 M770,190 V560 M1170,190 V560" stroke="${OL}" stroke-width="7"/><path d="M760,190 H1180 M770,190 V560 M1170,190 V560" stroke="#c9a227" stroke-width="3.5"/>`;
     ['#c0392b', '#2f6fb5', '#f4c542', '#2f6e4a', '#e8663d', '#7b3fa0', '#1d1a24', '#ff9ec4'].forEach((c, i) => { s += coat(810 + i * 48, 196, c, 130 + (i % 3) * 20); });

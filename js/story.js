@@ -21,12 +21,12 @@
 
   // ---------- Merkzettel ----------
   G.tasks = [
-    { text: 'Das 73. Grafinger Kufen-Gaudi gewinnen!!! (16 Uhr, Schlittenhang am Bärenbuckel)', done: () => f('won') },
+    { text: 'Die 73. Grafinger Kufen-Gaudi gewinnen!!! (16 Uhr, Schlittenhang am Bärenbuckel)', done: () => f('won') },
     { text: 'Meinen Schlitten finden. Wo hab ich den bloß hingetan?!', done: () => f('met_gustl') },
-    { sub: true, text: 'Resi sagt, ich hab ihn im Sommer zum Gustl gebracht?! (Alte Radlwerkstatt, oben im Fairkehrte-Laden)', show: () => f('resi_told_sled'), done: () => f('met_gustl') },
+    { sub: true, text: 'Resi sagt, ich hab ihn im Sommer zum Gustl gebracht?! (Alte Radlwerkstatt, oben über dem Weltladen)', show: () => f('resi_told_sled'), done: () => f('met_gustl') },
     { text: 'Gustl macht meinen Schlitten renntauglich, wenn ich ihm bringe:', show: () => f('met_gustl'), done: () => f('sled_done') },
     { sub: true, text: '... seinen Kufenschlüssel (hat Glühwein-Gerti)', show: () => f('met_gustl'), done: () => f('gave_schluessel') },
-    { sub: true, text: '... eine Bienenwachskerze (gibt’s im Fairkehrte-Laden – aber ich hab kein Geld!)', show: () => f('met_gustl'), done: () => f('gave_kerze') },
+    { sub: true, text: '... eine Bienenwachskerze (gibt’s im Weltladen – aber ich hab kein Geld!)', show: () => f('met_gustl'), done: () => f('gave_kerze') },
     { sub: true, text: '... eine Zimtstange (für den „Geheimduft“?!)', show: () => f('met_gustl'), done: () => f('gave_zimt') },
     { text: 'Mich zum Rennen anmelden (Rennleiter am Schlittenhang fragen)', show: () => f('resi_warned') || f('met_wimmer'), done: () => f('registered') },
     { sub: true, text: 'Nachmeldung NUR per Brieftaube (§ 4)! Die Taube wohnt im Taubenschlag gegenüber vom Kircherl.', show: () => f('met_wimmer'), done: () => f('pigeon_sent') },
@@ -50,7 +50,7 @@
     G.place(640, 640, 1);
     await G.wait(500);
     await G.narrate('Grafing bei München. Knapp 14.000 Einwohner, ein Bär im Wappen – und seit 1953 offiziell eine Stadt.');
-    await G.narrate('Heute um Punkt 16 Uhr steigt hier das <b>73. Grafinger Kufen-Gaudi</b>: das härteste Schlittenrennen zwischen Ebersberg und dem Rest der Welt.');
+    await G.narrate('Heute um Punkt 16 Uhr steigt hier die <b>73. Grafinger Kufen-Gaudi</b>: das härteste Schlittenrennen zwischen Ebersberg und dem Rest der Welt.');
     await G.narrate('Fini Brandl, 15, hat sich ein ganzes Jahr darauf vorbereitet. Hauptsächlich mental. Und mit Plätzchen.');
     await G.say('fini', 'So. Heute hol ich mir die Goldene Kufe! Ich hab alles dabei!');
     await G.say('fini', 'Mütze: check. Schal: check. Handschuhe: ... ein Handschuh: check. Halb-check. Kaugummi: check!');
@@ -66,6 +66,11 @@
       b.classList.remove('pulse'); void b.offsetWidth; b.classList.add('pulse');
     }
     await G.narrate('Linksklick: hingehen, benutzen, reden. Rechtsklick (oder Knopf „✋/👁“): ansehen.<br>Oben links liegt Finis <b>Merkzettel</b> – falls sie mal wieder vergisst, was sie vorhatte.');
+    // Rucksack (Inventarleiste) kurz aufleuchten lassen
+    const inv = document.getElementById('inventory');
+    inv.classList.remove('pulse-inv'); void inv.offsetWidth; inv.classList.add('pulse-inv');
+    await G.narrate('Unten ist Finis <b>Rucksack</b>. Gegenstände <b>benutzen</b>: aus dem Rucksack ziehen und auf einer Person oder einem Ding in der Szene loslassen.<br><b>Kombinieren</b>: einen Gegenstand auf einen anderen im Rucksack ziehen. Mit Rechtsklick auf einen Gegenstand schaut Fini ihn sich genauer an.');
+    inv.classList.remove('pulse-inv');
   };
 
   // ---------- Ende ----------
@@ -76,7 +81,7 @@
       ? '<p>Gustl hängt das alte Foto seines Vaters neben den neuen Zeitungsartikel. Zwei Speichl-Schlitten, zwei Siege. Er hat dabei ein bisschen geweint. „Staub im Auge“, sagt er.</p>'
       : '<p>Irgendwo in einem Taubenschlag hängt noch ein altes Foto von 1953. Vielleicht findet es ja jemand beim nächsten Mal …</p>';
     document.getElementById('ending-text').innerHTML = `
-      <p><b>Fini Brandl gewinnt das 73. Grafinger Kufen-Gaudi</b> – mit einem frisch gewachsten Holzschlitten, einem neongrünen Helm von 1987, zwei Handschuhen und einer Brieftaube als Anmeldebüro.</p>
+      <p><b>Fini Brandl gewinnt die 73. Grafinger Kufen-Gaudi</b> – mit einem frisch gewachsten Holzschlitten, einem neongrünen Helm von 1987, zwei Handschuhen und einer Brieftaube als Anmeldebüro.</p>
       <p>Konstantin wird Zweiter und kündigt an, nächstes Jahr mit einem Segel anzutreten. Rennleiter Wimmer blättert bereits in der Satzung.</p>
       ${extra}
       <p>Herrn Glöckls Christkind trägt seinen Kaschmir-Poncho weiterhin. Und Frau Ohmeiers einbeiniger Lebkuchenmann wird die Stilikone des Landkreises.</p>
