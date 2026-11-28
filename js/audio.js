@@ -18,8 +18,12 @@
   const quiet = () => !ctx || (window.G && G.fast);
 
   // ---------- Start (nach einer Nutzeraktion) ----------
+  let primed = false;
   S.unlock = function () {
     if (!supported) return;
+    // iPad/iPhone: Ton wie bei einer Medien-App behandeln, damit er auch bei „Stumm“ zu hören ist
+    // (wer ihn nicht will, schaltet im Spiel per 🔇 ab). Ab iPadOS/iOS 16.4.
+    try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch (e) { /* nicht unterstützt */ }
     if (!ctx) {
       ctx = new (window.AudioContext || window.webkitAudioContext)();
       const comp = ctx.createDynamicsCompressor();
@@ -37,7 +41,17 @@
       });
       timer = setInterval(tick, 90);
     }
-    if (ctx.state === 'suspended' && !document.hidden && prefs.on) ctx.resume();
+    // auch „interrupted“ (iOS nach Anruf/Sperrbildschirm) wieder aufwecken
+    if (ctx.state !== 'running' && !document.hidden && prefs.on) ctx.resume();
+    // iPad/iPhone (ältere Safari-Versionen): innerhalb der Berührung sofort einen stillen Ton starten
+    if (!primed || ctx.state !== 'running') {
+      try {
+        const src = ctx.createBufferSource();
+        src.buffer = ctx.createBuffer(1, 1, 22050);
+        src.connect(ctx.destination); src.start(0);
+        primed = true;
+      } catch (e) { /* egal */ }
+    }
   };
 
   // ---------- Bausteine ----------
@@ -493,7 +507,7 @@
       master.gain.setTargetAtTime(prefs.on ? MASTER : 0, now, 0.05);
       musicBus.gain.setTargetAtTime(prefs.music ? MUSIC_VOL : 0, now, 0.1);
       sfxBus.gain.setTargetAtTime(prefs.sfx ? SFX_VOL : 0, now, 0.05);
-      if (prefs.on && ctx.state === 'suspended' && !document.hidden) ctx.resume();
+      if (prefs.on && ctx.state !== 'running' && !document.hidden) ctx.resume();
     }
     const b = document.getElementById('btn-sound');
     if (b) { b.innerHTML = prefs.on ? '🔊' : '🔇'; b.title = prefs.on ? 'Ton aus' : 'Ton an'; b.setAttribute('aria-label', b.title); }
@@ -510,9 +524,10 @@
     if (bm) bm.addEventListener('click', () => S.toggle('music'));
     if (bs) bs.addEventListener('click', () => S.toggle('sfx'));
     // jeder erste Klick oder Tastendruck schaltet den Ton frei
+    // Freischalten bei jeder Nutzeraktion. Auf iPad/iPhone zählt erst das Loslassen bzw. der fertige Tipp
+    // (touchend/click), das erste Berühren (pointerdown) allein reicht dort nicht.
     const first = () => S.unlock();
-    document.addEventListener('pointerdown', first, { capture: true });
-    document.addEventListener('keydown', first, { capture: true });
+    for (const ev of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) document.addEventListener(ev, first, { capture: true, passive: true });
     applyPrefs();
   };
 })();
