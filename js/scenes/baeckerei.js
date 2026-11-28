@@ -9,10 +9,46 @@
       case 'laib': return `<ellipse cx="${x}" cy="${y}" rx="${30 * s}" ry="${20 * s}" fill="#b5713b" stroke="${OL}" stroke-width="2.5"/><path d="M${x - 16 * s},${y - 6 * s} l10,8 M${x - 2 * s},${y - 10 * s} l10,8 M${x + 12 * s},${y - 8 * s} l8,7" stroke="#e7b77d" stroke-width="3" stroke-linecap="round"/>`;
       case 'korn': return `<ellipse cx="${x}" cy="${y}" rx="${26 * s}" ry="${19 * s}" fill="#8a5a2e" stroke="${OL}" stroke-width="2.5"/><path d="M${x - 14},${y - 6} h4 M${x},${y - 10} h4 M${x + 10},${y - 4} h4 M${x - 6},${y + 4} h4" stroke="#e9d3a6" stroke-width="2.5" stroke-linecap="round"/>`;
       case 'hell': return `<ellipse cx="${x}" cy="${y}" rx="${28 * s}" ry="${20 * s}" fill="#e2b06c" stroke="${OL}" stroke-width="2.5"/><path d="M${x - 18},${y} q18,-12 36,0" stroke="#fff3d6" stroke-width="3" fill="none"/>`;
-      case 'brezn': return `<path d="M${x - 22},${y + 6} q-6,-24 14,-22 q8,2 8,14 q0,-12 8,-14 q20,-2 14,22 q-8,10 -22,-6 q-14,16 -22,6 Z" fill="#9a4f1e" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${x - 10}" cy="${y - 8}" r="1.6" fill="#fff"/><circle cx="${x + 8}" cy="${y - 10}" r="1.6" fill="#fff"/><circle cx="${x}" cy="${y}" r="1.6" fill="#fff"/>`;
-      case 'krapfen': return `<ellipse cx="${x}" cy="${y}" rx="${18 * s}" ry="${12 * s}" fill="#d9944a" stroke="${OL}" stroke-width="2.2"/><path d="M${x - 16 * s},${y - 1} q${16 * s},-${10 * s} ${32 * s},0" stroke="#fff" stroke-width="4" fill="none" stroke-dasharray="1 3" stroke-linecap="round"/><circle cx="${x + 6}" cy="${y + 2}" r="3" fill="#c0392b"/>`;
-      case 'kipferl': return `<path d="M${x - 16},${y + 4} q16,-22 32,0 q-6,-8 -16,-8 q-10,0 -16,8 Z" fill="#f0d29a" stroke="${OL}" stroke-width="2.2"/><path d="M${x - 12},${y} q12,-14 24,0" stroke="#fff" stroke-width="3" fill="none" stroke-dasharray="1 3" stroke-linecap="round"/>`;
-      case 'schnecke': return `<circle cx="${x}" cy="${y}" r="${15 * s}" fill="#d9a05a" stroke="${OL}" stroke-width="2.2"/><path d="M${x},${y} m-2,0 a3,3 0 1 1 5,2 a7,7 0 1 1 -10,-4 a11,11 0 1 1 16,6" fill="none" stroke="#8a5a2e" stroke-width="2"/>`;
+      case 'brezn': { // Brezn: dicker Bauch unten, zwei dünne Ärmchen, die sich oben überkreuzen, Salz obendrauf
+        const k = 0.85 * s;
+        const belly = 'M-21,2 Q0,22 21,2', armL = 'M-21,2 C-30,-16 -10,-26 0,-12 C6,-4 9,3 9,11', armR = 'M21,2 C30,-16 10,-26 0,-12 C-6,-4 -9,3 -9,11';
+        const rope = (d, w) => `<path d="${d}" fill="none" stroke="${OL}" stroke-width="${w + 4}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#a0521f" stroke-width="${w}" stroke-linecap="round"/>`;
+        let p = `<g transform="translate(${x},${y + 5 * s}) scale(${k})">`;
+        p += rope(belly, 11) + `<path d="M-14,8 Q0,17 14,8" fill="none" stroke="#e6b377" stroke-width="2.5" stroke-linecap="round"/>`;
+        p += rope(armL, 7) + rope(armR, 7);
+        p += `<path d="M-24,-6 C-24,-16 -14,-21 -6,-17 M24,-6 C24,-16 14,-21 6,-17" fill="none" stroke="#c97a3c" stroke-width="2" stroke-linecap="round"/>`;
+        for (const [sx, sy] of [[-12, 12], [-4, 15], [5, 14], [13, 10], [-24, -6], [22, -9], [-11, -19], [12, -18]]) p += `<rect x="${sx - 1.3}" y="${sy - 1.3}" width="2.6" height="2.6" rx=".6" fill="#fff" transform="rotate(20 ${sx} ${sy})"/>`;
+        return p + '</g>';
+      }
+      case 'krapfen': { // Krapfen: gewölbt, goldbraun, heller Backrand in der Mitte, Puderzucker, Marmelade schaut raus
+        const k = s;
+        let p = `<g transform="translate(${x},${y}) scale(${k})">`;
+        p += `<ellipse cx="0" cy="1" rx="19" ry="13" fill="#c9782f" stroke="${OL}" stroke-width="2.4"/>`;
+        p += `<path d="M-15,-2 Q-12,-12 0,-12.5 Q12,-12 15,-2 Q0,-6 -15,-2 Z" fill="#e2a457"/>`;
+        p += `<path d="M-18.5,2.5 Q0,10 18.5,2.5" fill="none" stroke="#f4ddb0" stroke-width="4" stroke-linecap="round"/>`;
+        p += `<path d="M-18.5,2.5 Q0,10 18.5,2.5" fill="none" stroke="#d9b47a" stroke-width="1" stroke-dasharray="2 3"/>`;
+        for (const [dx, dy] of [[-9, -8], [-4, -10], [2, -9], [7, -10], [11, -6], [-12, -4], [0, -6], [5, -5], [-6, -5]]) p += `<circle cx="${dx}" cy="${dy}" r="1.2" fill="#fff"/>`;
+        p += `<path d="M-6,-11 q6,-3 12,0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".85"/>`;
+        p += `<path d="M13,3 q5,-1 6,3 q-1,4 -4,3 q0,4 -2,4 q-2,-1 -1,-4 q-2,-2 1,-6 Z" fill="#c0392b" stroke="${OL}" stroke-width="1.4" stroke-linejoin="round"/><circle cx="15.5" cy="4.5" r="1" fill="#ff8a8a"/>`;
+        return p + '</g>';
+      }
+      case 'kipferl': { // Vanillekipferl: Hörnchen mit spitzen Enden, dick mit Puderzucker
+        let p = `<g transform="translate(${x},${y + 2}) scale(${s})">`;
+        p += `<path d="M-19,5 Q-16,-13 0,-14 Q16,-13 19,5 Q15,8 12,4 Q8,-5 0,-5 Q-8,-5 -12,4 Q-15,8 -19,5 Z" fill="#eec88a" stroke="${OL}" stroke-width="2.2" stroke-linejoin="round"/>`;
+        p += `<path d="M-14,-3 Q-10,-11 0,-11.5 Q10,-11 14,-3 Q8,-7 0,-7.5 Q-8,-7 -14,-3 Z" fill="#fffaf0"/>`;
+        p += `<path d="M-16,3 q1,-4 3,-6 M16,3 q-1,-4 -3,-6" stroke="#d9a860" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
+        for (const [dx, dy] of [[-15, 1], [-8, -12], [3, -13], [10, -11], [16, -1], [-4, -9], [7, -8]]) p += `<circle cx="${dx}" cy="${dy}" r="1" fill="#fff"/>`;
+        return p + '</g>';
+      }
+      case 'schnecke': { // Nussschnecke: Teigspirale mit Nussfüllung, Zuckerguss und gehackten Nüssen
+        let p = `<g transform="translate(${x},${y}) scale(${s})">`;
+        p += `<ellipse cx="0" cy="1" rx="16" ry="14" fill="#d9a05a" stroke="${OL}" stroke-width="2.2"/>`;
+        p += `<path d="M1,1 m-2,0 a2.5,2.5 0 1 1 4.5,1.5 a6,6 0 1 1 -9,-3.5 a9.5,9.5 0 1 1 14,5 a12.5,12 0 0 1 -9,9" fill="none" stroke="#7a4a22" stroke-width="3" stroke-linecap="round"/>`;
+        p += `<path d="M1,1 m-2,0 a2.5,2.5 0 1 1 4.5,1.5 a6,6 0 1 1 -9,-3.5 a9.5,9.5 0 1 1 14,5" fill="none" stroke="#efc27e" stroke-width="1.2" stroke-linecap="round" transform="translate(-1.2,-1.2)"/>`;
+        p += `<path d="M-11,-6 l18,-4 M-12,2 l22,-6 M-8,9 l17,-5" stroke="#fffaf0" stroke-width="1.8" stroke-linecap="round" opacity=".9"/>`;
+        for (const [dx, dy] of [[-6, -8], [5, -3], [-3, 6], [8, 6], [-10, 1]]) p += `<rect x="${dx}" y="${dy}" width="3" height="2.2" rx=".6" fill="#8a5a2e" transform="rotate(${dx * 7} ${dx + 1.5} ${dy + 1.1})"/>`;
+        return p + '</g>';
+      }
       case 'torte': return `<path d="M${x - 22},${y + 8} V${y - 6} L${x + 22},${y - 14} V${y + 8} Z" fill="#fff3e6" stroke="${OL}" stroke-width="2.2"/><path d="M${x - 22},${y - 6} L${x + 22},${y - 14} L${x + 22},${y - 6} L${x - 22},${y + 2} Z" fill="#e05a6a" stroke="${OL}" stroke-width="2"/><circle cx="${x + 10}" cy="${y - 16}" r="4" fill="#c0392b" stroke="${OL}" stroke-width="1.5"/>`;
       default: return '';
     }
@@ -197,9 +233,19 @@
       <path d="M0,-196 V0 M-46,0 H46" stroke="${OL}" stroke-width="11"/><path d="M0,-196 V0 M-46,0 H46" stroke="#3a2418" stroke-width="6"/>
       <ellipse cx="0" cy="-200" rx="82" ry="16" fill="#5a3824" stroke="${OL}" stroke-width="3.5"/>
       <path d="M-70,-204 q70,-12 140,0" stroke="#8a5a36" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <path d="M-32,-206 h22 l-2,-18 h-18 Z" fill="#fff" stroke="${OL}" stroke-width="2.2"/><path d="M-11,-218 q8,0 5,8" fill="none" stroke="${OL}" stroke-width="2.2"/>
-      <path class="steam" d="M-21,-230 q-6,-10 0,-20" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/>
-      <ellipse cx="26" cy="-208" rx="22" ry="5" fill="#fff" stroke="${OL}" stroke-width="2"/>${bread(26, -214, 'krapfen', 0.9)}`;
+      ${''/* Kaffeetasse mit Untertasse */}
+      <ellipse cx="-24" cy="-206" rx="19" ry="5" fill="#fffdf8" stroke="${OL}" stroke-width="2"/><ellipse cx="-24" cy="-206.5" rx="11" ry="2.6" fill="#e9eef4" stroke="#c9d2dc" stroke-width="1"/>
+      <path d="M-12,-224 q10,-1 9,6 q-1,6 -10,5" fill="none" stroke="${OL}" stroke-width="5" stroke-linecap="round"/><path d="M-12,-224 q10,-1 9,6 q-1,6 -10,5" fill="none" stroke="#fffdf8" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M-37,-227 Q-37,-207 -24,-207 Q-11,-207 -11,-227 Z" fill="#fffdf8" stroke="${OL}" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M-36.5,-221 Q-24,-217 -11.5,-221" fill="none" stroke="#c0392b" stroke-width="2"/>
+      <ellipse cx="-24" cy="-227" rx="13" ry="3.4" fill="#6b3f22" stroke="${OL}" stroke-width="2"/><ellipse cx="-24" cy="-227.4" rx="8" ry="1.8" fill="#c99560"/>
+      <path d="M-33,-214 q2,4 7,5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/>
+      <path class="steam" d="M-27,-234 q-6,-9 0,-18" stroke="#fff" stroke-width="2.6" fill="none" opacity=".6"/><path class="steam s2" d="M-19,-233 q5,-8 0,-15" stroke="#fff" stroke-width="2.2" fill="none" opacity=".5"/>
+      ${''/* Kuchenteller mit Krapfen und Gabel */}
+      <ellipse cx="30" cy="-207" rx="27" ry="6.5" fill="#fffdf8" stroke="${OL}" stroke-width="2.2"/><ellipse cx="30" cy="-207.6" rx="18" ry="3.8" fill="#eef2f7" stroke="#c9d2dc" stroke-width="1"/>
+      <ellipse cx="30" cy="-207" rx="24.5" ry="5.2" fill="none" stroke="#3f6fb5" stroke-width="1" opacity=".7"/>
+      <path d="M52,-206 l14,-3 M53,-208.5 l-4,0.8 M53,-207 l-4,0.8 M53,-205.5 l-4,0.8" stroke="#9aa3ad" stroke-width="1.8" stroke-linecap="round"/>
+      ${bread(30, -215, 'krapfen', 0.85)}`;
   }
 
   async function resiTalk() {
@@ -261,7 +307,7 @@
         run: async () => {
           await G.say('resi', 'Seit 1897! Erst Bäckerei, dann Café. Und seit 1953 offizieller Krapfen-Lieferant von der Kufen-Gaudi.');
           await G.say('resi', 'Der Sieger kriegt die Goldene Kufe. Und der Letzte an Krapfen. Zum Trost.');
-          await G.say('fini', 'Hm. Eigentlich gewinnt man da beides.');
+          await G.say('fini', 'Moment. Dann lohnt sich Verlieren ja auch.');
         } },
       { t: 'Tschüss, Resi!', end: true, run: async () => { await G.say('resi', 'Pfiat di, Fini! Und vergiss ned... ach, du vergisst eh alles. Viel Glück!'); } },
     ]);

@@ -335,8 +335,10 @@
       `<path d="M${f(-ws * 0.62)},${f(shY + r * 0.2)} L${f(ws * 0.62)},${f(shY + r * 0.2)} L${f(ws * 0.8)},${f(coatB - 6)} L${f(-ws * 0.8)},${f(coatB - 6)} Z" fill="#fffaf2" stroke="${OL}" stroke-width="2.8" stroke-linejoin="round"/>` +
       `<path d="M${f(-ws * 0.8)},${f(coatB - 12)} L${f(ws * 0.8)},${f(coatB - 12)}" stroke="#d63a3a" stroke-width="5" stroke-dasharray="6 5"/>` +
       `<rect x="${f(-ws * 0.3)}" y="${f(shY + r * 1.4)}" width="${f(ws * 0.6)}" height="${f(r * 0.5)}" rx="4" fill="none" stroke="${OL}" stroke-width="2" opacity=".5"/>` +
-      // Brezn-Emblem statt Schrift
-      `<path d="M${f(-r * 0.32)},${f(shY + r * 0.86)} q-4,-24 12,-22 q8,2 8,12 q0,-10 8,-12 q16,-2 12,22 q-8,10 -20,-4 q-12,14 -20,4 Z" fill="#b86a35" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>`,
+      // kleines Namensschild auf der Schürze
+      `<rect x="${f(-r * 0.5)}" y="${f(shY + r * 0.42)}" width="${f(r * 1.0)}" height="${f(r * 0.4)}" rx="3" fill="#fffdf6" stroke="#3f6fb5" stroke-width="2"/>` +
+      `<rect x="${f(-r * 0.5)}" y="${f(shY + r * 0.42)}" width="${f(r * 1.0)}" height="${f(r * 0.4)}" rx="3" fill="none" stroke="${OL}" stroke-width="1"/>` +
+      `<text x="0" y="${f(shY + r * 0.72)}" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-weight="700" font-size="${f(r * 0.28)}" fill="#2a1f2d">Resi</text>`,
     holdR: (x, y, r) => `<path d="M${f(x - 3)},${f(y - 4)} l${f(r * 0.5)},${f(-r * 0.9)}" stroke="#e8c35a" stroke-width="5" stroke-linecap="round"/><path d="M${f(x - 3)},${f(y - 4)} l${f(r * 0.5)},${f(-r * 0.9)}" stroke="${OL}" stroke-width="1.5" fill="none"/>`,
   });
 
