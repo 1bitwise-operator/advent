@@ -133,6 +133,16 @@
     bass(m, t, d, v, bus) {
       tone('triangle', mtof(m), t, d * 0.9, v, bus, { a: 0.01, r: 0.05 });
     },
+    marimba(m, t, d, v, bus) { // weich, holzig, kurz
+      const fq = mtof(m);
+      tone('sine', fq, t, Math.min(0.9, d * 0.9 + 0.25), v, bus, { perc: true });
+      tone('sine', fq * 4, t, 0.08, v * 0.25, bus, { perc: true });
+    },
+    ep(m, t, d, v, bus) { // E-Piano: rund mit leichtem Tremolo
+      tone('sine', mtof(m), t, d, v, bus, { perc: true, trem: [5, 0.25] });
+      tone('triangle', mtof(m) * 2, t, d * 0.5, v * 0.18, bus, { perc: true });
+    },
+    shaker(t, v, bus) { noise(t, 0.06, v, bus, { type: 'highpass', f: 5200, a: 0.012 }); },
     kick(t, v, bus) { tone('sine', 130, t, 0.28, v, bus, { perc: true, slide: 42 }); },
     snare(t, v, bus) { noise(t, 0.16, v, bus, { f: 1900, q: 0.7 }); tone('triangle', 190, t, 0.08, v * 0.5, bus, { perc: true }); },
     hat(t, v, bus) { noise(t, 0.045, v, bus, { type: 'highpass', f: 7000 }); },
@@ -158,25 +168,45 @@
   const minorCh = (c) => (c[0] === 7 ? [7, c[1]] : [c[0], 'm']);
 
   // ---------- Varianten des Themas (alle im 3/4-Takt) ----------
+  // swing: wie weit Achtel-Offbeats nach hinten rutschen (in Schlägen), push: Melodie-Töne auf der Eins ein Achtel vorziehen
+  // laufender Bass: Grundton – Akkordton – Annäherung an den nächsten Grundton
+  const walk = (c, n, add, vol) => {
+    const tn = tones(c);
+    add(0, 'wbass', c[0] - 12, 1, vol);
+    add(1, 'wbass', tn[2] - 12, 1, vol * 0.85);
+    const target = n[0] - 12;
+    add(2, 'wbass', target === c[0] - 12 ? tn[1] - 12 : target + (target > c[0] - 12 ? -1 : 1), 1, vol * 0.9);
+  };
+  // Jazz-Walzer-Becken: 1, 2, 2+, 3
+  const ride = (add, vol) => { add(0, 'hat', null, 0, vol * 1.2); add(1, 'hat', null, 0, vol); add(1.5, 'hat', null, 0, vol * 0.7); add(2, 'hat', null, 0, vol); };
+  // hüpfender Bass für die entspannten Varianten: Grundton, Oktav-Hüpfer, Quinte, Annäherung
+  const bounce = (c, n, add, vol) => {
+    const r0 = c[0] - 12, target = n[0] - 12;
+    add(0, 'bbass', r0, 1, vol); add(1, 'bbass', r0 + 12, 1, vol * 0.6); add(1.5, 'bbass', r0 + 7, 1, vol * 0.7);
+    add(2.5, 'bbass', target === r0 ? r0 + 4 : target + (target > r0 ? -1 : 1), 1, vol * 0.55);
+  };
+  // Shaker in Achteln, Betonung auf den „und“
+  const shake = (add, vol) => { for (let i = 0; i < 6; i++) add(i / 2, 'shaker', null, 0, vol * (i % 2 ? 1 : 0.55)); };
+
   const V = {
-    title: { bpm: 84, root: 62,
-      lead(m, t, d, b) { I.bell(m + 12, t, d, 0.16, b); I.acc(m, t, d, 0.05, b); },
-      acc(c, add) { add(0, 'pad', tones(c), 3); add(0, 'bass', c[0] - 12); for (let i = 0; i < 3; i++) add(i, 'sleigh'); } },
-    town: { bpm: 116, root: 62,
+    title: { bpm: 96, root: 62, swing: 0.08, push: true, gain: 1.3,
+      lead(m, t, d, b) { I.marimba(m + 12, t, d, 0.17, b); I.bell(m + 24, t, d, 0.05, b); },
+      acc(c, add, n) { bounce(c, n, add, 1); for (const [bt, v] of [[0.5, 0.8], [1.5, 1], [2.5, 0.7]]) add(bt, 'ep', tones(c), 1, v); add(0, 'kick', null, 0, 0.5); add(1, 'rim', null, 0, 0.8); add(2, 'rim', null, 0, 0.5); shake(add, 1); add(2.5, 'sleigh', null, 0, 0.6); } },
+    inside: { bpm: 88, root: 62, swing: 0.12, push: true, gain: 1.8,
+      lead(m, t, d, b) { I.marimba(m, t, d, 0.15, b); I.acc(m, t, d, 0.018, b); },
+      acc(c, add, n) { const r0 = c[0] - 12, tg = n[0] - 12; add(0, 'bbass', r0, 1, 0.9); add(1.5, 'bbass', r0 + 7, 1, 0.65); add(2.5, 'bbass', tg === r0 ? r0 + 4 : tg + (tg > r0 ? -1 : 1), 1, 0.5); add(1, 'ep', tones(c), 1, 0.9); add(2.5, 'ep', tones(c), 1, 0.6); add(2, 'rim', null, 0, 0.6); shake(add, 0.7); } },
+    town: { bpm: 120, root: 62, swing: 0.16, push: true,
       lead(m, t, d, b) { I.bell(m + 12, t, d, 0.17, b); I.pluck(m, t, d, 0.05, b); },
-      acc(c, add) { add(0, 'pbass', c[0] - 12); add(1, 'pchord', tones(c)); add(2, 'pchord', tones(c)); for (let i = 0; i < 3; i++) add(i + 0.5, 'sleigh', null, 0, 0.5); } },
-    inside: { bpm: 80, root: 62,
-      lead(m, t, d, b) { I.acc(m, t, d, 0.055, b); },
-      acc(c, add) { const tn = tones(c); add(0, 'pbass', c[0] - 12); add(1, 'arp', tn[1] + 12); add(2, 'arp', tn[2] + 12); } },
-    waltz: { bpm: 160, root: 62,
+      acc(c, add, n) { walk(c, n, add, 1); add(1.5, 'pchord', tones(c)); add(2.5, 'pchord', tones(c), 1, 0.7); add(1, 'rim'); ride(add, 0.8); add(0.5, 'sleigh', null, 0, 0.5); } },
+    waltz: { bpm: 164, root: 62, swing: 0.1,
       lead(m, t, d, b) { I.acc(m, t, d, 0.085, b); I.bell(m + 12, t, d, 0.05, b); },
-      acc(c, add) { add(0, 'tuba', c[0] - 12); add(1, 'oom', tones(c)); add(2, 'oom', tones(c)); } },
+      acc(c, add, n) { add(0, 'tuba', c[0] - 12); add(1, 'oom', tones(c)); add(2, 'oom', tones(c)); add(2, 'snare', null, 0, 0.35); add(2.5, 'tuba', n[0] - 13, 1, 0.6); } },
     dark: { bpm: 56, root: 62, minor: true,
       lead(m, t, d, b) { I.organ(m, t, d, 0.04, b); },
       acc(c, add) { add(0, 'opad', tones(c), 3); add(0, 'obass', c[0] - 12, 3); } },
-    hang: { bpm: 132, root: 62,
+    hang: { bpm: 136, root: 62, swing: 0.14, push: true,
       lead(m, t, d, b) { I.acc(m, t, d, 0.05, b); I.bell(m + 12, t, d, 0.1, b); },
-      acc(c, add) { add(0, 'pbass', c[0] - 12); add(1, 'pchord', tones(c)); add(2, 'snare', null, 0, 0.35); for (let i = 0; i < 6; i++) add(i / 2, 'sleigh', null, 0, 0.6); } },
+      acc(c, add, n) { walk(c, n, add, 1); add(0, 'kick', null, 0, 0.7); add(1.5, 'kick', null, 0, 0.5); add(1, 'snare', null, 0, 0.45); add(2, 'snare', null, 0, 0.55); add(0.5, 'pchord', tones(c), 1, 0.8); add(1.5, 'pchord', tones(c), 1, 0.6); for (let i = 0; i < 6; i++) add(i / 2, 'hat', null, 0, i % 2 ? 0.5 : 0.9); } },
     race: { bpm: 208, root: 62,
       lead(m, t, d, b) { I.lead(m + 12, t, d, 0.05, b); },
       acc(c, add) { for (let i = 0; i < 6; i++) add(i / 2, 'rbass', c[0] - 12 + (i % 2 ? 7 : 0)); add(0, 'kick'); add(1, 'snare'); add(2, 'snare', null, 0, 0.6); for (let i = 0; i < 6; i++) add(i / 2, 'hat'); } },
@@ -187,27 +217,43 @@
     const ev = [];
     let mel = MEL, ch = CH;
     if (v.minor) { mel = mel.map(([d, du]) => [minorDeg(d), du]); ch = ch.map(minorCh); }
-    let b = 0;
-    for (const [d, du] of mel) { if (d !== null) ev.push({ b, k: 'mel', m: d, d: du }); b += du; }
-    ch.forEach((c, bar) => v.acc(c, (beat, k, m, d, vol) => ev.push({ b: bar * 3 + beat, k, m, d: d || 1, vol: vol || 1 })));
+    let b = 0, n = 0;
+    for (const [d, du] of mel) {
+      if (d !== null) {
+        // Groove: jede zweite lange Note auf der Eins kommt ein Achtel früher (Vorwegnahme)
+        if (v.push && b % 3 === 0 && du >= 1 && b > 0 && (n++ % 2 === 0)) ev.push({ b: b - 0.5, k: 'mel', m: d, d: du + 0.5 });
+        else ev.push({ b, k: 'mel', m: d, d: du });
+      }
+      b += du;
+    }
+    ch.forEach((c, bar) => v.acc(c, (beat, k, m, d, vol) => ev.push({ b: bar * 3 + beat, k, m, d: d || 1, vol: vol || 1 }), ch[(bar + 1) % ch.length]));
+    // Swing: Achtel auf der „und“ rutschen etwas nach hinten
+    if (v.swing) for (const e of ev) if (Math.abs((e.b % 1) - 0.5) < 0.01) e.b += v.swing;
+    const len = ch.length * 3;
+    for (const e of ev) e.b = ((e.b % len) + len) % len;
     ev.sort((x, y) => x.b - y.b);
-    return { ev, len: ch.length * 3 };
+    return { ev, len };
   }
 
   function playEvent(tr, e, t) {
     const v = tr.v, spb = 60 / v.bpm, bus = tr.g, r = v.root;
     switch (e.k) {
       case 'mel': v.lead(r + e.m, t, e.d * spb, bus); break;
-      case 'pad': for (const m of e.m) I.acc(r + m, t, e.d * spb, 0.02, bus); break;
+      case 'pad': for (const m of e.m) I.acc(r + m, t, e.d * spb, 0.02 * e.vol, bus); break;
       case 'bass': I.bass(r + e.m, t, spb * 1.6, 0.12, bus); break;
       case 'pbass': I.pluck(r + e.m, t, spb, 0.12, bus); break;
-      case 'pchord': for (const m of e.m) I.pluck(r + m, t, spb * 0.5, 0.035, bus); break;
-      case 'arp': I.pluck(r + e.m, t, spb, 0.04, bus); break;
-      case 'tuba': I.tuba(r + e.m, t, spb, 0.11, bus); break;
+      case 'pchord': for (const m of e.m) I.pluck(r + m, t, spb * 0.4, 0.035 * e.vol, bus); break;
+      case 'arp': I.pluck(r + e.m, t, spb, 0.04 * e.vol, bus); break;
+      case 'tuba': I.tuba(r + e.m, t, spb, 0.11 * e.vol, bus); break;
+      case 'wbass': tone('triangle', mtof(r + e.m), t, spb * 0.95, 0.15 * e.vol, bus, { perc: true, lp: 900 }); break;
+      case 'bbass': tone('triangle', mtof(r + e.m), t, spb * 0.55, 0.16 * e.vol, bus, { perc: true, lp: 800 }); break;
+      case 'ep': for (const m of e.m) I.ep(r + m + 12, t, spb * 0.45, 0.03 * e.vol, bus); break;
+      case 'shaker': I.shaker(t, 0.035 * e.vol, bus); break;
+      case 'rim': noise(t, 0.035, 0.07 * e.vol, bus, { f: 2600, q: 2 }); tone('square', 820, t, 0.03, 0.02 * e.vol, bus, { perc: true }); break;
       case 'oom': for (const m of e.m) I.brass(r + m, t, spb * 0.45, 0.022, bus); break;
       case 'opad': for (const m of e.m) I.organ(r + m, t, e.d * spb, 0.02, bus); break;
       case 'obass': I.organ(r + e.m, t, e.d * spb, 0.035, bus); break;
-      case 'rbass': I.bass(r + e.m, t, spb * 0.5, 0.1, bus); break;
+      case 'rbass': I.bass(r + e.m, t, spb * 0.5, 0.1 * e.vol, bus); break;
       case 'kick': I.kick(t, 0.22 * e.vol, bus); break;
       case 'snare': I.snare(t, 0.1 * e.vol, bus); break;
       case 'hat': I.hat(t, 0.04 * e.vol, bus); break;
@@ -224,7 +270,7 @@
     const g = ctx.createGain();
     const now = ctx.currentTime;
     g.gain.setValueAtTime(0.0001, now);
-    g.gain.exponentialRampToValueAtTime(1, now + 1.4);
+    g.gain.exponentialRampToValueAtTime(v.gain || 1, now + 1.4); // Lautstärke je Variante angleichen
     g.connect(musicBus);
     current = { name, v, g, song: cache[name], idx: 0, start: now + 0.15 };
   }
@@ -268,13 +314,21 @@
     if (quiet() || !prefs.on || !prefs.music) return;
     const held = wanted; wanted = null;
     const t = ctx.currentTime + 0.1, b = musicBus, r = 62;
-    const seq = [[12, 0, 0.16], [16, 0.16, 0.16], [19, 0.32, 0.16], [24, 0.48, 1.4]];
+    // Teil 1: Auftakt und erster Jubelton (D-Dur)
+    const seq = [[12, 0, 0.16], [16, 0.16, 0.16], [19, 0.32, 0.16], [24, 0.48, 1.1],
+      // Teil 2: Antwort über G-Dur zurück nach D-Dur, mit langem Schlusston
+      [21, 1.7, 0.16], [19, 1.86, 0.16], [21, 2.02, 0.16], [23, 2.18, 0.32], [24, 2.5, 1.6]];
     for (const [m, dt, d] of seq) { I.brass(r + m, t + dt, d, 0.09, b); I.bell(r + m + 12, t + dt, d, 0.08, b); }
-    for (const m of [0, 4, 7, 12]) I.brass(r + m, t + 0.48, 1.4, 0.04, b);
+    for (const m of [0, 4, 7, 12]) I.brass(r + m, t + 0.48, 1.1, 0.04, b);
+    for (const m of [5, 9, 12, 17]) I.brass(r + m, t + 1.7, 0.75, 0.035, b);
+    for (const m of [0, 4, 7, 12, 16]) I.brass(r + m, t + 2.5, 1.6, 0.04, b);
     for (let i = 0; i < 10; i++) I.kick(t + i * 0.05, 0.08, b);
     I.kick(t + 0.48, 0.25, b);
-    noise(t + 0.48, 1.2, 0.05, b, { type: 'highpass', f: 6000 });
-    setTimeout(() => { if (wanted === null) wanted = held; }, 2600);
+    for (let i = 0; i < 14; i++) I.kick(t + 1.8 + i * 0.05, 0.05 + i * 0.006, b); // Paukenwirbel
+    I.kick(t + 2.5, 0.28, b);
+    noise(t + 0.48, 1.1, 0.05, b, { type: 'highpass', f: 6000 });
+    noise(t + 2.5, 1.6, 0.06, b, { type: 'highpass', f: 6000 });
+    setTimeout(() => { if (wanted === null) wanted = held; }, 4600);
   };
 
   // ---------- Geräusche ----------

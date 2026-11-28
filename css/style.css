@@ -399,3 +399,10 @@ body {
 /* Intro-Hinweis: Rucksackleiste leuchtet kurz auf */
 #inventory.pulse-inv { animation: pulseInv 1s ease-in-out 3; border-radius: 1cqw; }
 @keyframes pulseInv { 50% { box-shadow: 0 0 0 .3cqw #ffd36e, 0 0 2cqw .6cqw rgba(255, 211, 110, .75); background: rgba(255, 211, 110, .18); } }
+
+/* Konfetti beim Abschluss-Hinweis */
+#ending .confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+#ending .confetti i { position: absolute; top: -4%; border-radius: .1cqw; animation-name: confettiFall, confettiSpin; animation-timing-function: linear, ease-in-out; animation-iteration-count: infinite, infinite; animation-direction: normal, alternate; }
+#ending .panel { position: relative; z-index: 1; }
+@keyframes confettiFall { from { transform: translateY(0); } to { transform: translateY(110cqh); } }
+@keyframes confettiSpin { from { rotate: -40deg; margin-left: -1cqw; } to { rotate: 40deg; margin-left: 1cqw; } }

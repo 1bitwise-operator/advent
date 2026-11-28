@@ -6,6 +6,10 @@
   const OL = '#2a1f2d';
   const ic = (body) => `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><g stroke="${OL}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${body}</g></svg>`;
 
+  // Schlitten-Symbol, mit Glücksklingel sobald sie montiert ist
+  const SLED = ic(`<path d="M22,30 Q14,32 16,42 Q18,49 26,49 H72 Q78,49 78,44" fill="none" stroke-width="4.5"/><path d="M22,30 Q14,32 16,42 Q18,49 26,49 H72 Q78,49 78,44" fill="none" stroke="#9aa1ab" stroke-width="2"/><path d="M30,36 V49 M66,36 V49" stroke-width="3.5"/><path d="M14,46 L62,46 L72,32 L24,32 Z" fill="#e8483f"/><path d="M16.5,42.5 H64.5 M19,39 H67 M21.5,35.5 H69.5" stroke="#a82b2b" stroke-width="1.6"/><path d="M14,46 H62 V52 H14 Z" fill="#b83232"/><path d="M62,46 L72,32 V38 L62,52 Z" fill="#922626"/><path d="M41,44 l6,-6 h-4 l5,-4" stroke="#ffd36e" stroke-width="2.6" fill="none"/><path d="M20,52 V63 M56,52 V63 M20,58 L56,58" stroke-width="3.5"/><path d="M12,44 Q4,46 6,56 Q8,63 16,63 H64 Q70,63 70,58" fill="none" stroke-width="5"/><path d="M12,44 Q4,46 6,56 Q8,63 16,63 H64 Q70,63 70,58" fill="none" stroke="#e4e9ef" stroke-width="2.5"/><path d="M10,46 Q0,28 12,18 Q24,12 28,26" fill="none" stroke="#d89a48" stroke-width="2.8"/>`);
+  const SLED_BELL = SLED.replace('</g></svg>', '<path d="M8,47 q-2,-6 3,-9" fill="none" stroke-width="2"/><path d="M5,40 a6,6 0 0 1 12,0 v1.5 h-12 Z" fill="#ffd36e" stroke-width="2"/><circle cx="11" cy="42.5" r="1.6" fill="#2a1f2d" stroke="none"/><circle cx="11" cy="33.5" r="1.4" fill="#ffd36e" stroke-width="1.2"/></g></svg>');
+
   G.items = {
     kaugummi: {
       name: 'Kaugummi',
@@ -115,8 +119,8 @@
     },
     schlitten: {
       name: 'Renn-Schlitten „Blitzbirne“',
-      desc: 'Mein Schlitten! Frisch gewachst, mit Zimtduft und Turbo-Kufen. Wie der in meinen Rucksack passt? Frag nicht. Adventure-Physik.',
-      icon: ic(`<path d="M22,30 Q14,32 16,42 Q18,49 26,49 H72 Q78,49 78,44" fill="none" stroke-width="4.5"/><path d="M22,30 Q14,32 16,42 Q18,49 26,49 H72 Q78,49 78,44" fill="none" stroke="#9aa1ab" stroke-width="2"/><path d="M30,36 V49 M66,36 V49" stroke-width="3.5"/><path d="M14,46 L62,46 L72,32 L24,32 Z" fill="#e8483f"/><path d="M16.5,42.5 H64.5 M19,39 H67 M21.5,35.5 H69.5" stroke="#a82b2b" stroke-width="1.6"/><path d="M14,46 H62 V52 H14 Z" fill="#b83232"/><path d="M62,46 L72,32 V38 L62,52 Z" fill="#922626"/><path d="M41,44 l6,-6 h-4 l5,-4" stroke="#ffd36e" stroke-width="2.6" fill="none"/><path d="M20,52 V63 M56,52 V63 M20,58 L56,58" stroke-width="3.5"/><path d="M12,44 Q4,46 6,56 Q8,63 16,63 H64 Q70,63 70,58" fill="none" stroke-width="5"/><path d="M12,44 Q4,46 6,56 Q8,63 16,63 H64 Q70,63 70,58" fill="none" stroke="#e4e9ef" stroke-width="2.5"/><path d="M10,46 Q0,28 12,18 Q24,12 28,26" fill="none" stroke="#d89a48" stroke-width="2.8"/>`),
+      desc: () => 'Mein Schlitten! Frisch gewachst, mit Zimtduft und Turbo-Kufen.' + (G.f('bell_mounted') ? ' Und vorne dran: Gustls Glücksklingel. *Ding*' : '') + ' Wie der in meinen Rucksack passt? Frag nicht. Adventure-Physik.',
+      get icon() { return G.state && G.f('bell_mounted') ? SLED_BELL : SLED; },
     },
     helm: {
       name: 'Neongrüner Radlhelm',
@@ -144,6 +148,14 @@
     G.give('formular_voll');
   };
   G.combos['formular+stift'].real = true; // echte Kombination (verändert den Rucksack)
+  G.combos['klingel+schlitten'] = async () => {
+    await G.say('fini', 'Gustls Glücksklingel an die Blitzbirne. Genau vorne an die Spitze. *schraub* *schraub*...');
+    G.take('klingel');
+    G.flag('bell_mounted');
+    if (window.Sound) Sound.play('klingel');
+    await G.say('fini', '*DING* Perfekt! Jetzt hat mein Schlitten Glück UND eine Hupe.');
+  };
+  G.combos['klingel+schlitten'].real = true;
   G.combos['kerze+zimt'] = async () => {
     await G.say('fini', 'Gustl hat gesagt, er rührt das zusammen. Wenn ICH Wachs schmelze, brennt am Ende halb Grafing. Schon wieder.');
   };

@@ -86,7 +86,19 @@
       ${extra}
       <p>Herrn Glöckls Christkind trägt seinen Kaschmir-Poncho weiterhin. Und Frau Ohmeiers einbeiniger Lebkuchenmann wird die Stilikone des Landkreises.</p>
       <p>Und Fini? Hat das Gefühl, irgendetwas vergessen zu haben.<br><i>(Sie hatte vergessen, ihrer Mama zu sagen, wo sie ist. Aber das ist eine andere Geschichte.)</i></p>
-      <p style="opacity:.7">Deine Spielzeit: ca. ${min} Minute${min === 1 ? '' : 'n'} · Danke fürs Spielen!</p>`;
+      <p style="opacity:.7">Deine Spielzeit: ca. ${min} Minute${min === 1 ? '' : 'n'} · Frohe Weihnachten!</p>`;
     document.getElementById('ending').classList.remove('hidden');
+    // Siegesmelodie nochmal und Konfetti rund um den Abschluss-Hinweis
+    if (window.Sound) Sound.fanfare();
+    const end = document.getElementById('ending');
+    let box = end.querySelector('.confetti');
+    if (!box) { box = document.createElement('div'); box.className = 'confetti'; end.insertBefore(box, end.firstChild); }
+    const colors = ['#d63a3a', '#ffd36e', '#2f8f8b', '#9cff3a', '#7b3fa0', '#ff9ec4', '#fff7e8'];
+    let html = '';
+    for (let i = 0; i < 70; i++) {
+      const x = (i * 37 + 11) % 100, d = 2.6 + (i % 5) * 0.55, dl = -((i * 0.29) % d), w = 0.5 + (i % 3) * 0.25;
+      html += `<i style="left:${x}%;background:${colors[i % colors.length]};width:${w}cqw;height:${w * 1.7}cqw;animation-duration:${d}s,${0.6 + (i % 4) * 0.2}s;animation-delay:${dl}s,${dl}s"></i>`;
+    }
+    box.innerHTML = html;
   };
 })();

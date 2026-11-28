@@ -193,6 +193,8 @@
       s += leg('M-20,-44 L32,-54 L74,-44', '#ee7a3a', 18);
       s += `<path d="M4,-49 L32,-55 L56,-47" stroke="#2f8f8b" stroke-width="4" fill="none" stroke-linecap="round"/>`;
       s += `<path d="M68,-58 h14 q14,0 16,14 q0,6 -8,6 h-22 Z" fill="#4a3a6b" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/><rect x="64" y="-60" width="10" height="20" rx="5" fill="#f4efe6" stroke="${OL}" stroke-width="2.2"/>`;
+      // Glücksklingel an der Schlittenspitze (nur wenn montiert)
+      if (f('bell_mounted')) s += `<path d="M78,-26 l9,-14" stroke="${OL}" stroke-width="3.5"/><g transform="rotate(-18 89 -46)"><path d="M77,-46 a12,12 0 0 1 24,0 v3 h-24 Z" fill="#ffd36e" stroke="${OL}" stroke-width="2.5"/><path d="M82,-50 q4,-6 9,-6" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/><circle cx="89" cy="-60" r="2.2" fill="#ffd36e" stroke="${OL}" stroke-width="1.5"/></g><circle cx="88" cy="-40" r="2.6" fill="${OL}"/>`;
       // Zugseil
       s += `<path d="M66,-34 Q100,-30 96,-56 Q92,-74 62,-66" fill="none" stroke="#c98a3a" stroke-width="3.5" stroke-linecap="round"/>`;
       s += `<g transform="translate(-30,86)">${C.fini({ flags: { glove_back: true } }, { seated: true, hat: { style: 'helmet', color: '#9cff3a' }, armRotL: 18, armRotR: -42 })}</g>`;
@@ -228,6 +230,7 @@
     s += `<rect x="-58" y="-42" width="116" height="8" rx="3" fill="${fini ? '#e8483f' : '#dfe3ea'}" stroke="${OL}" stroke-width="2.5"/>`;
     s += `<rect x="-60" y="-36" width="120" height="13" rx="4" fill="${fini ? '#b83232' : '#c8ccd6'}" stroke="${OL}" stroke-width="3"/>`;
     if (fini) s += `<path d="M-14,-33 l8,4 l-4,2 l10,4" stroke="#ffd36e" stroke-width="2.5" fill="none"/>`;
+    if (fini && f('bell_mounted')) s += `<path d="M58,-40 l10,-6" stroke="${OL}" stroke-width="3"/><path d="M64,-52 a8,8 0 0 1 16,0 v2 h-16 Z" fill="#ffd36e" stroke="${OL}" stroke-width="2.2"/><circle cx="72" cy="-48" r="2" fill="${OL}"/>`;
     else s += `<path d="M-56,-29 H56" stroke="#e9ff3a" stroke-width="4"/><circle cx="-48" cy="-29" r="4" fill="#ff4a3a" stroke="${OL}" stroke-width="1.5"/><circle cx="48" cy="-29" r="4" fill="#ff4a3a" stroke="${OL}" stroke-width="1.5"/>`;
     // Rücken
     s += `<path d="M-40,-38 Q-48,-92 -38,-130 Q0,-142 38,-130 Q48,-92 40,-38 Q0,-32 -40,-38 Z" fill="${suit}" stroke="${OL}" stroke-width="3.2" stroke-linejoin="round"/>`;
@@ -479,7 +482,7 @@
       place('konstantin', laneX(yk) + laneW(yk) * 0.3, yk, sAt(yk), 0, false);
       if (t > 0.85) { showSpeed('fini', false); showSpeed('konstantin', false); }
       resort();
-      if (t > 0.2 && !said3) { said3 = true; G.say('fini', has('klingel') ? 'DING DING! Platz da, ich komme!' : 'Gleich geschafft!', { dur: 1500 }).catch(() => {}); }
+      if (t > 0.2 && !said3) { said3 = true; G.say('fini', f('bell_mounted') ? 'DING DING! Platz da, ich komme!' : 'Gleich geschafft!', { dur: 1500 }).catch(() => {}); }
       // Fini überquert die Ziellinie: Arme hoch und jubeln
       if (!cheered && yf < 618) {
         cheered = true;
