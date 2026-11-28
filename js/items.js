@@ -59,8 +59,8 @@
     },
     formular_voll: {
       name: 'Ausgefülltes Formular',
-      desc: 'Ausgefüllt! Mit nur drei Rechtschreibfehlern und einer Zeichnung von einem Pferd. Warum auch immer.',
-      icon: ic(`<path d="M20,10 H52 L62,20 V70 H20 Z" fill="#fffaf0"/><path d="M52,10 V20 H62" fill="#e9dcc4"/><path d="M28,30 q6,-6 10,0 t10,0 t8,0 M28,40 q6,-6 10,0 t10,0 M28,50 q5,-5 8,0 t8,0" fill="none" stroke="#2b5fb3" stroke-width="2"/><path d="M30,62 q10,-8 20,0" fill="none" stroke="#2b5fb3" stroke-width="2.5"/><circle cx="54" cy="60" r="4" fill="#d63a3a" stroke-width="1.5"/>`),
+      desc: 'Ausgefüllt! Mit nur drei Rechtschreibfehlern und einer Zeichnung von einem Schneemann. Warum auch immer.',
+      icon: ic(`<path d="M20,10 H52 L62,20 V70 H20 Z" fill="#fffaf0"/><path d="M52,10 V20 H62" fill="#e9dcc4"/><path d="M28,30 q6,-6 10,0 t10,0 t8,0 M28,40 q6,-6 10,0 t10,0 M28,50 q5,-5 8,0 t8,0" fill="none" stroke="#2b5fb3" stroke-width="2"/><circle cx="38" cy="63" r="5" fill="none" stroke="#2b5fb3" stroke-width="2"/><circle cx="38" cy="54.5" r="3.5" fill="none" stroke="#2b5fb3" stroke-width="2"/><path d="M34.5,50.5 h7 M36,50.5 v-3 h4 v3 M33,61 l-5,-3 M43,61 l5,-3" fill="none" stroke="#2b5fb3" stroke-width="1.8"/><circle cx="54" cy="60" r="4" fill="#d63a3a" stroke-width="1.5"/>`),
     },
     stift: {
       name: 'Kugelschreiber',
@@ -139,7 +139,7 @@
   G.combos['formular+stift'] = async () => {
     await G.say('fini', 'Okay. Formular. Ich schaff das. Ich bin quasi Profi im Ausfüllen. Von Bingo-Karten.');
     await G.say('fini', '„Name: Josefine Brandl.“ „Alter: 15.“ „Schlitten: ja.“ „Besondere Fähigkeiten: Schnellbremsen mit dem Gesicht.“');
-    await G.say('fini', '„Unterschrift:“ ... *kritzel* ... Und weil noch Platz ist, ein Pferd. Damit es professioneller aussieht.');
+    await G.say('fini', '„Unterschrift:“ ... *kritzel* ... Und weil noch Platz ist, ein Schneemann. Damit es professioneller aussieht.');
     G.take('formular');
     G.give('formular_voll');
   };

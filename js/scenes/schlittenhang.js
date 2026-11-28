@@ -538,7 +538,7 @@
     if (!f('met_wimmer')) await wimmerFirst();
     if (f('pigeon_sent') && !f('registered')) {
       await G.say('wimmer', 'Ah, Madl! Grad eben is a Taube g’landet. Mit Brösel im Schnabel und am Formular am Bein.');
-      await G.say('wimmer', '„Name: Josefine Brandl. Besondere Fähigkeiten: Schnellbremsen mit dem Gesicht.“ Und... a Pferd?');
+      await G.say('wimmer', '„Name: Josefine Brandl. Besondere Fähigkeiten: Schnellbremsen mit dem Gesicht.“ Und... a Schneemann?');
       await G.say('fini', 'Das ist Deko.');
       await G.say('wimmer', 'Formal korrekt. Paragraph 4 erfüllt. Sie san nachg’meldet. Startnummer 13.');
       G.give('startnummer'); G.flag('registered');
@@ -688,7 +688,7 @@
               await exposeCheat();
             },
             formular: async () => { await G.say('wimmer', 'Na, na! Paragraph 4: Persönliche Abgabe verboten! Per Brieftaube! Und vorher ausfüllen!'); },
-            formular_voll: async () => { await G.say('wimmer', 'Madl! PER BRIEFTAUBE! Ich nehm des ned an. Ich schau ned amal hin. *schaut hin* Is des a Pferd?'); },
+            formular_voll: async () => { await G.say('wimmer', 'Madl! PER BRIEFTAUBE! Ich nehm des ned an. Ich schau ned amal hin. *schaut hin* Is des a Schneemann?'); },
             schlitten: async () => { await G.say('wimmer', 'A schöner Holzschlitten! Paragraph 2 erfüllt. Und er riecht nach... Zimt?'); },
             helm: async () => { await G.say('wimmer', 'Neongrün. Paragraph 11 erfüllt. Und Paragraph 19: Sichtbarkeit. Übererfüllt.'); },
             handschuhe: async () => { await G.say('wimmer', 'Zwoa Handschuh! Paragraph 9 erfüllt. Gratuliere.'); },

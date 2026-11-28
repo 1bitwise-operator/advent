@@ -208,7 +208,7 @@
           items: {
             lebkuchen: async () => { if (f('ohmeier_wants')) await swapLebkuchen(); else await G.say('ohmeier', 'Ein Lebkuchen? Chérie, ich esse nach 14 Uhr keine Kohlenhydrate. Ich SCHAUE sie nur an.'); },
             formular: async () => { await G.say('ohmeier', 'Ein Formular? Chérie, ich unterschreibe nur Autogramme. Und Lieferscheine.'); },
-            formular_voll: async () => { await G.say('ohmeier', 'Ein Pferd! Wie entzückend! Sie haben Talent, Chérie. Für... Pferde.'); },
+            formular_voll: async () => { await G.say('ohmeier', 'Ein Schneemann! Wie entzückend! Sie haben Talent, Chérie. Für... Schneemänner.'); },
             prospekt: async () => { await G.say('ohmeier', 'TurboKufe X... Dieses Design! Silber mit Neongelb! Das ist ja ein Verbrechen. Modisch gesehen.'); },
             helm: async () => { await G.say('ohmeier', 'NEONGRÜN?! Chérie, nehmen Sie das sofort aus meinem Laden. Meine Mäntel bekommen Angst.'); },
             christkind: async () => { await G.say('ohmeier', 'Bringen Sie es zurück zu Herrn Glöckl, Chérie. Mit meinen besten Grüßen. Und dem Poncho.'); },

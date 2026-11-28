@@ -11,21 +11,24 @@
     // Dachbalken (niedrig)
     s += `<path d="M0,0 L640,-60 L1280,0 V90 H0 Z" fill="#3e2a1b" stroke="${OL}" stroke-width="3"/>`;
     s += `<rect x="0" y="84" width="1280" height="34" fill="#4a3220" stroke="${OL}" stroke-width="3"/>`;
-    for (const x of [280, 700]) s += `<rect x="${x}" y="118" width="34" height="500" fill="#4a3220" stroke="${OL}" stroke-width="3"/>`;
-    s += `<path d="M314,200 L480,118 M700,200 L560,118" stroke="${OL}" stroke-width="16"/><path d="M314,200 L480,118 M700,200 L560,118" stroke="#4a3220" stroke-width="11"/>`;
     // Ausflugsluke
     s += `<rect x="960" y="130" width="180" height="140" fill="#2a3358" stroke="${OL}" stroke-width="5"/>`;
     s += `<rect x="960" y="130" width="180" height="140" fill="url(#gCool)"/>`;
     for (let i = 0; i < 9; i++) s += `<circle cx="${970 + (i * 37) % 160}" cy="${140 + (i * 41) % 110}" r="2" fill="#fff"/>`;
     s += `<path d="M960,270 q90,-18 180,0" fill="#fff" stroke="${OL}" stroke-width="2"/><rect x="940" y="268" width="220" height="14" fill="#8a5a36" stroke="${OL}" stroke-width="3"/>`;
     s += `<path d="M960,130 L930,90 L1170,90 L1140,130" fill="#6b4a31" stroke="${OL}" stroke-width="3"/>`;
-    // Nistkästen hinten
+    // Nistkästen hinten – groß genug für Tauben, die nur etwas kleiner als Gurrbert sind
     for (let r = 0; r < 2; r++) for (let c = 0; c < 4; c++) {
-      const x = 350 + c * 84, y = 160 + r * 110;
-      s += `<rect x="${x}" y="${y}" width="76" height="70" fill="#7a5233" stroke="${OL}" stroke-width="3"/><path d="M${x + 14},${y + 70} V${y + 30} A24,24 0 0 1 ${x + 62},${y + 30} V${y + 70} Z" fill="#1b1424" stroke="${OL}" stroke-width="2.5"/>`;
-      s += `<path d="M${x + 8},${y + 70} q30,-10 60,0" fill="#e2c26a" stroke="${OL}" stroke-width="1.5"/>`;
-      if ((r + c) % 2 === 0) s += `<g transform="translate(${x + 38},${y + 68}) scale(${c % 2 ? -0.42 : 0.42},0.42)">${C.gurrbert()}</g>`;
+      if (r === 1 && c === 3) continue; // über Gurrberts Kiste frei lassen
+      const x = 336 + c * 140, y = 136 + r * 130, w = 132, h = 120;
+      s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#7a5233" stroke="${OL}" stroke-width="3"/>`;
+      s += `<path d="M${x + 14},${y + h} V${y + 46} A52,40 0 0 1 ${x + w - 14},${y + 46} V${y + h} Z" fill="#1b1424" stroke="${OL}" stroke-width="2.5"/>`;
+      s += `<path d="M${x + 8},${y + h} q${w / 2 - 8},-16 ${w - 16},0" fill="#e2c26a" stroke="${OL}" stroke-width="1.8"/>`;
+      for (let k = 0; k < 4; k++) s += `<path d="M${x + 22 + k * 24},${y + h - 6} l14,-6" stroke="#b8962e" stroke-width="2"/>`;
+      if ((r + c) % 2 === 0 || (r === 1 && c === 1)) s += `<g transform="translate(${x + w / 2 - 6},${y + h - 2}) scale(${c % 2 ? -1 : 1},1)">${C.gurrbert()}</g>`;
     }
+    for (const x of [280, 1176]) s += `<rect x="${x}" y="118" width="34" height="500" fill="#4a3220" stroke="${OL}" stroke-width="3"/>`;
+    s += `<path d="M314,200 L420,118 M1176,200 L1100,118" stroke="${OL}" stroke-width="16"/><path d="M314,200 L420,118 M1176,200 L1100,118" stroke="#4a3220" stroke-width="11"/>`;
     // Futtertrog
     s += `<path d="M90,560 L110,600 H300 L320,560 Z" fill="#8a5a36" stroke="${OL}" stroke-width="3"/><path d="M100,562 q110,-14 210,0" fill="#e2c26a" stroke="${OL}" stroke-width="2"/>`;
     s += A.text(205, 590, 'NUR KÖRNER', { fs: 11, fill: '#f4ead6' });
@@ -39,7 +42,7 @@
     if (!f('glove_back')) s += `<g transform="translate(930,470) rotate(-20)"><path d="M-14,0 L-14,-26 Q-14,-40 0,-40 Q14,-40 14,-26 L14,0 Z" fill="#2f8f8b" stroke="${OL}" stroke-width="2.5"/><rect x="-16" y="-4" width="32" height="8" rx="3" fill="#fff7e8" stroke="${OL}" stroke-width="2"/><path d="M-8,-26 h16 M-8,-18 h16" stroke="#ffd36e" stroke-width="2.5"/></g>`;
     else s += `<path d="M900,474 L960,444 L970,472 Z" fill="#d9c49a" stroke="${OL}" stroke-width="2.5"/>` + A.text(940, 466, 'KEIN', { fs: 8, fill: '#4f8a4a', rot: -20 });
     // Altes Foto am Balken
-    if (!f('foto_taken')) s += `<g transform="rotate(-5 300 260)"><rect x="268" y="220" width="70" height="60" fill="#f2ead8" stroke="${OL}" stroke-width="2.5"/><rect x="276" y="228" width="54" height="38" fill="#8a8273"/><circle cx="303" cy="240" r="6" fill="#e9e2cf"/><path d="M290,262 L316,262 M296,256 L303,246 L310,256" stroke="#e9e2cf" stroke-width="2.5" fill="none"/><circle cx="303" cy="218" r="3" fill="#9aa3ad" stroke="${OL}" stroke-width="1.5"/></g>`;
+    if (!f('foto_taken')) s += altesFoto();
     // Federn & Stroh am Boden
     s += `<rect x="0" y="610" width="1280" height="110" fill="#4a3220"/>`;
     s += `<path d="M0,610 H1280" stroke="${OL}" stroke-width="3"/>`;
@@ -52,6 +55,36 @@
     s += `<defs><radialGradient id="gLamp" cx="${(G.state.px / 1280).toFixed(3)}" cy=".62" r=".75"><stop offset="0" stop-color="#ffe8a8" stop-opacity=".35"/><stop offset=".5" stop-color="#ffcf7a" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><rect x="0" y="0" width="1280" height="720" fill="url(#gLamp)"/>`;
     s += A.vignette(0.75);
     return s;
+  }
+
+  /** Schwarz-Weiß-Foto von 1953: Alois Speichl jubelnd auf seinem Holzschlitten */
+  function altesFoto() {
+    const sep = '#6e6455', light = '#e9e0c9', mid = '#a99c84';
+    let s = `<g transform="rotate(-5 297 252)">`;
+    s += `<circle cx="297" cy="196" r="3.5" fill="#9aa3ad" stroke="${OL}" stroke-width="1.5"/><path d="M297,199 L262,206 M297,199 L332,206" stroke="${OL}" stroke-width="1.2"/>`;
+    s += `<rect x="250" y="204" width="94" height="96" fill="#f2ead8" stroke="${OL}" stroke-width="2.5"/>`;
+    s += `<rect x="257" y="211" width="80" height="66" fill="${mid}"/>`;
+    // Himmel heller, verschneiter Hang
+    s += `<rect x="257" y="211" width="80" height="30" fill="#c4b89f"/>`;
+    s += `<path d="M257,250 Q290,236 337,244 V277 H257 Z" fill="${light}"/>`;
+    s += `<path d="M262,231 l6,-10 l6,10 Z M318,236 l5,-9 l5,9 Z" fill="${sep}"/>`;
+    // Holzschlitten
+    s += `<path d="M268,266 Q264,272 271,272 H318 Q326,272 324,264" fill="none" stroke="#3e372d" stroke-width="2.5"/>`;
+    s += `<rect x="272" y="258" width="44" height="6" fill="${sep}" stroke="#3e372d" stroke-width="1.2"/><path d="M278,264 V270 M310,264 V270" stroke="#3e372d" stroke-width="2"/>`;
+    // Alois: sitzt, Mütze, Schnauzer, ein Arm jubelnd hoch
+    s += `<path d="M288,258 L286,240 Q294,232 302,240 L304,258 Z" fill="#4e463a"/>`;
+    s += `<path d="M302,258 L318,256 L320,262 L302,263 Z" fill="#3e372d"/>`;
+    s += `<path d="M301,242 L312,226" stroke="#4e463a" stroke-width="4" stroke-linecap="round"/><circle cx="313" cy="224" r="2.6" fill="${light}"/>`;
+    s += `<path d="M287,244 L280,254" stroke="#4e463a" stroke-width="4" stroke-linecap="round"/>`;
+    s += `<circle cx="295" cy="232" r="6.5" fill="${light}" stroke="#3e372d" stroke-width="1"/>`;
+    s += `<path d="M288,229 Q295,219 302,229 Z" fill="#3e372d"/><path d="M291,235 q4,2 8,0" stroke="#3e372d" stroke-width="1.6" fill="none"/>`;
+    s += `<circle cx="293" cy="231" r=".9" fill="#3e372d"/><circle cx="297.5" cy="231" r=".9" fill="#3e372d"/>`;
+    // Pokal im Arm
+    s += `<path d="M280,250 h8 l-1,6 h-6 Z" fill="${light}" stroke="#3e372d" stroke-width="1"/>`;
+    // Alterungsspuren und Beschriftung am weißen Rand
+    s += `<rect x="257" y="211" width="80" height="66" fill="none" stroke="#5c5244" stroke-width="1"/><path d="M330,211 l7,9 V211 Z" fill="#d9ceb4"/>`;
+    s += A.text(297, 292, 'Grafing 1953', { fs: 10, fill: '#5a4a3a', font: 'Segoe Print, Comic Sans MS, cursive', maxw: 80 });
+    return s + '</g>';
   }
 
   function dark() {
@@ -80,6 +113,7 @@
     const a = G.actor('gurrbert');
     const el = document.getElementById('actor-gurrbert');
     if (a && el) {
+      el.innerHTML = C.gurrbert({ flying: true }); // Flugpose mit schlagenden Flügeln
       const x0 = a.x, y0 = a.y;
       const t0 = performance.now();
       await new Promise((res) => {
@@ -96,7 +130,7 @@
     }
     G.flag('pigeon_sent');
     await G.say('fini', 'Flieg, Gurrbert! Flieg wie der Wind! ...Oder wenigstens wie eine Taube.');
-    await G.say('fini', 'Jetzt schnell zum Bärenbuckel. Mal sehen, ob er ankommt. Und ob der Rennleiter Pferde mag.');
+    await G.say('fini', 'Jetzt schnell zum Bärenbuckel. Mal sehen, ob er ankommt. Und ob der Rennleiter Schneemänner mag.');
   }
 
   const gurrItems = {
@@ -172,7 +206,7 @@
 
   G.scenes.taubenschlag = {
     title: 'Im Taubenschlag',
-    walk: { x1: 170, x2: 1100, y1: 628, y2: 704, s1: 0.74, s2: 0.82 },
+    walk: { x1: 170, x2: 1100, y1: 628, y2: 704, s1: 0.94, s2: 1.04 },
     entry: { x: 200, y: 680 },
     speakers: { gurrbert: [898, 370] },
     draw(st) { return f('loft_lit') ? lit(st) : dark(); },
@@ -204,9 +238,9 @@
       }
       return [
         { name: 'Ausflugsluke', r: [930, 90, 240, 192], walk: [1000, 650], look: 'Die Ausflugsluke. Durch die fliegen die Tauben raus. Ich würde auch gern einfach losfliegen. Aber ich hab Höhenangst. Und keine Flügel.' },
-        { name: 'Nistkästen', r: [346, 156, 340, 180], walk: [500, 650], look: ['Lauter Nistkästen. In jedem wohnt eine Taube. Wie eine Wohngemeinschaft.', 'Mit sehr strengen Regeln: Keine Katzen. Keine Besuche nach acht. Keine Krümel liegen lassen. Außer für alle.'] },
+        { name: 'Nistkästen', r: [336, 136, 552, 250], walk: [500, 650], look: ['Lauter Nistkästen. In jedem wohnt eine Taube. Wie eine Wohngemeinschaft.', 'Mit sehr strengen Regeln: Keine Katzen. Keine Besuche nach acht. Keine Krümel liegen lassen. Außer für alle.'] },
         { name: 'Futtertrog', r: [86, 550, 240, 54], walk: [260, 650], look: '„NUR KÖRNER“. Das ist hier die Hausordnung. Gurrbert hält sich offenbar nicht dran.' },
-        !f('foto_taken') && { name: 'Altes Foto', r: [262, 210, 84, 76], walk: [320, 650],
+        !f('foto_taken') && { name: 'Altes Foto', r: [246, 194, 104, 110], walk: [320, 650],
           look: 'Ein altes Schwarz-Weiß-Foto an einem Nagel. Ein Mann auf einem Holzschlitten, der strahlt wie ein Christbaum.',
           use: async () => {
             await G.say('fini', 'Hinten steht was drauf: „Kufen-Gaudi 1953 – Sieger: Alois Speichl“.');

@@ -390,6 +390,12 @@ body {
 /* Rückfrage „Neues Spiel“ im Pause-Menü */
 #menu-confirm .confirm-note { margin: 0 0 1cqw; font-size: 1.5cqw; opacity: .8; }
 
+/* Gurrbert fliegt: Flügel schlagen */
+.flap-near { animation: flapNear .22s ease-in-out infinite alternate; }
+.flap-far { animation: flapFar .22s ease-in-out infinite alternate; }
+@keyframes flapNear { from { transform: rotate(-72deg); } to { transform: rotate(45deg); } }
+@keyframes flapFar { from { transform: rotate(-58deg); } to { transform: rotate(32deg); } }
+
 /* Intro-Hinweis: Rucksackleiste leuchtet kurz auf */
 #inventory.pulse-inv { animation: pulseInv 1s ease-in-out 3; border-radius: 1cqw; }
 @keyframes pulseInv { 50% { box-shadow: 0 0 0 .3cqw #ffd36e, 0 0 2cqw .6cqw rgba(255, 211, 110, .75); background: rgba(255, 211, 110, .18); } }

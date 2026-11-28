@@ -477,6 +477,26 @@
   // ---- Gurrbert, die Brieftaube ----
   C.gurrbert = (o = {}) => {
     const body = '#8d93a8', wing = '#6f7488', neck = '#5a8a7a';
+    if (o.flying) {
+      // großer Flügel (Drehpunkt an der Schulter bei -4,-46), Federn als Zacken
+      const bigWing = (c, cls) => `<g class="${cls}" style="transform-origin:-4px -46px">
+        <path d="M-4,-46 C-14,-92 -52,-118 -78,-108 L-70,-98 L-84,-92 L-72,-84 L-84,-76 L-68,-70 C-48,-60 -26,-50 -4,-38 Z" fill="${c}" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M-18,-60 Q-40,-78 -60,-90 M-22,-52 Q-44,-64 -66,-74" stroke="${OL}" stroke-width="1.8" fill="none" opacity=".45"/>
+      </g>`;
+      return `<g transform="rotate(-12 0 -40)">
+        ${bigWing('#5f6478', 'flap-far')}
+        <path d="M-40,-34 L-64,-40 L-58,-28 L-66,-20 L-38,-26 Z" fill="${wing}" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M-6,-14 q-10,6 -20,2 M4,-14 q-8,8 -18,6" stroke="#e07a5f" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <ellipse cx="-4" cy="-36" rx="38" ry="22" fill="${body}" stroke="${OL}" stroke-width="3.2"/>
+        <path d="M14,-50 Q22,-70 34,-72 Q46,-70 44,-54 Q40,-40 22,-36 Z" fill="${neck}" stroke="${OL}" stroke-width="3"/>
+        <circle cx="34" cy="-74" r="15" fill="${body}" stroke="${OL}" stroke-width="3.2"/>
+        <circle cx="38" cy="-77" r="6" fill="#fff" stroke="${OL}" stroke-width="2"/>
+        <circle cx="39.5" cy="-77" r="2.6" fill="#e05a2a"/><circle cx="39.5" cy="-77" r="1.2" fill="${OL}"/>
+        <path d="M47,-74 L58,-70 L47,-67 Z" fill="#e8c35a" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>
+        <rect x="-16" y="-14" width="16" height="7" rx="3" fill="#fffaf0" stroke="${OL}" stroke-width="1.5" transform="rotate(20 -8 -10)"/>
+        ${bigWing(wing, 'flap-near')}
+      </g>`;
+    }
     return `<g class="breathe">
       <ellipse cx="0" cy="-4" rx="34" ry="7" fill="#1a1530" opacity=".22"/>
       <path d="M-6,-16 l-5,14 M-1,-16 l-1,14 M8,-16 l4,14" stroke="#e07a5f" stroke-width="4" stroke-linecap="round"/>
