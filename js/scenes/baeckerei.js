@@ -300,7 +300,19 @@
       { t: 'Ich hätte gern eine Brezn!', once: 'asked_brezn',
         run: async () => {
           await G.say('resi', 'Gern! Macht oa Euro zehn.');
-          await G.say('fini', '...Ich hab mein Geld vergessen. Ich hab alles vergessen. Außer meinen Hunger.');
+          if (has('geld') && f('met_gustl')) {
+            // die 3 Euro Pfand braucht sie genau für die Bienenwachskerze
+            await G.say('fini', 'Ich hab sogar Geld! Drei Euro Pfand! ...Moment. Die brauch ich für die Kerze. Und die kostet genau drei Euro.');
+            await G.say('fini', 'Tut mir leid, Magen. Du musst warten.');
+          } else if (has('geld')) {
+            // weiß noch nichts von der Kerze – hebt das Geld trotzdem auf
+            await G.say('fini', 'Ich hab sogar Geld! Drei Euro Pfand! ...Aber irgendwas sagt mir, dass ich die heute noch brauche.');
+            await G.say('fini', 'Mein Bauchgefühl. Oder mein Bauch. Schwer zu sagen.');
+          } else if (f('kerze_bought')) {
+            await G.say('fini', '...Mein ganzes Geld steckt in einer Bienenwachskerze. Ich bin pleite. Aber sehr gut beleuchtet.');
+          } else {
+            await G.say('fini', '...Ich hab mein Geld vergessen. Ich hab alles vergessen. Außer meinen Hunger.');
+          }
           await G.say('resi', 'Mei, Fini. Wennst des Rennen g’winnst, kriagst a Brezn aufs Haus. Versprochen.');
         } },
       { t: 'Seit wann gibt es den Kreitmampf eigentlich?', once: 'asked_history',

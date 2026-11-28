@@ -382,8 +382,9 @@
       choicesEl.classList.add('open');
       invEl.style.visibility = 'hidden';
       // Test-Hook: automatische Auswahl
-      if (G.chooseQueue) {
+      if (G.chooseQueue && G.chooseQueue.length) {
         const want = G.chooseQueue.shift();
+        if (!G.chooseQueue.length) G.chooseQueue = null; // leere Warteschlange wieder abschalten
         let o = want ? options.find((x) => x.t.includes(want)) : null;
         if (!o) { if (G.log) G.log.push('[choose] nicht gefunden: ' + want + ' | Optionen: ' + options.map((x) => x.t).join(' / ')); o = options.find((x) => x.end) || options[options.length - 1]; }
         Promise.resolve().then(() => { closeChoices(); resolve(o); });

@@ -81,15 +81,19 @@
     s += `<rect x="760" y="110" width="140" height="180" fill="#fff7e8" stroke="${OL}" stroke-width="3" transform="rotate(-3 830 200)"/>`;
     s += A.text(830, 160, 'Fair statt', { fs: 20, fill: '#2f6e4a', rot: -3, font: 'Segoe Print, Comic Sans MS, cursive' }) + A.text(830, 192, 'mehr!', { fs: 26, fill: '#c0392b', rot: -3, font: 'Segoe Print, Comic Sans MS, cursive' });
     s += `<path d="M800,230 q30,-30 60,0 q-30,30 -60,0 Z" fill="#7cc47a" stroke="${OL}" stroke-width="2"/><path d="M800,230 h60" stroke="${OL}" stroke-width="1.5"/>`;
-    // Treppe nach oben (rechts)
+    // Tür links
+    s += `<rect x="20" y="320" width="110" height="270" fill="#2f6e4a" stroke="${OL}" stroke-width="4"/><rect x="36" y="336" width="78" height="120" fill="#3d4d7a" stroke="${OL}" stroke-width="3"/><path d="M36,436 q40,-14 78,0 V456 H36 Z" fill="#fff"/><circle cx="116" cy="470" r="6" fill="#e8c35a" stroke="${OL}" stroke-width="2"/>`;
+    // Boden
+    s += A.woodFloor(590, '#b88a5a', '#9a7048');
+    s += `<ellipse cx="560" cy="660" rx="260" ry="34" fill="#c2603a" opacity=".45"/><ellipse cx="560" cy="660" rx="230" ry="26" fill="none" stroke="#f4c542" stroke-width="3" stroke-dasharray="10 8" opacity=".6"/>`;
+    // Treppe nach oben (rechts) – nach dem Boden gezeichnet, unterer Abschluss wie bei der Theke (y = 600)
     s += `<path d="M960,600 L1280,110 L1280,600 Z" fill="#c49a66" stroke="${OL}" stroke-width="3"/>`;
     for (let i = 0; i < 11; i++) {
       const x = 960 + i * 30, y = 600 - i * 44;
       s += `<path d="M${x},${y} h40 v-44" fill="none" stroke="${OL}" stroke-width="3"/><rect x="${x}" y="${y - 6}" width="44" height="8" fill="#a8744a" stroke="${OL}" stroke-width="2"/>`;
     }
-    // Geländer im Hintergrund – Fini geht davor die Treppe hinauf
-    s += `<path d="M930,560 L1250,70" stroke="${OL}" stroke-width="8"/><path d="M930,560 L1250,70" stroke="#8a5a36" stroke-width="4"/>`;
-    for (let i = 0; i < 8; i++) s += `<path d="M${944 + i * 40},${538 - i * 61} V${600 - i * 61 - 10}" stroke="#6b4128" stroke-width="4"/>`;
+    // Handlauf an der Wand (hinter Fini)
+    s += railing();
     // Schild an der Wand neben dem Geländer
     s += `<rect x="936" y="196" width="190" height="62" rx="4" fill="#fff7e8" stroke="${OL}" stroke-width="2.5"/>`;
     for (const [nx, ny] of [[946, 206], [1116, 206]]) s += `<circle cx="${nx}" cy="${ny}" r="3" fill="#9aa1ab" stroke="${OL}" stroke-width="1.2"/>`;
@@ -98,12 +102,29 @@
     s += `<rect x="1068" y="494" width="128" height="36" rx="3" fill="#f4c542" stroke="${OL}" stroke-width="2"/>`;
     for (const nx of [1075, 1189]) s += `<circle cx="${nx}" cy="512" r="2.5" fill="#9aa1ab" stroke="${OL}" stroke-width="1"/>`;
     s += A.text(1132, 518, '3. Stufe knarzt!', { fs: 15, fill: OL, maxw: 106 });
-    // Tür links
-    s += `<rect x="20" y="320" width="110" height="270" fill="#2f6e4a" stroke="${OL}" stroke-width="4"/><rect x="36" y="336" width="78" height="120" fill="#3d4d7a" stroke="${OL}" stroke-width="3"/><path d="M36,436 q40,-14 78,0 V456 H36 Z" fill="#fff"/><circle cx="116" cy="470" r="6" fill="#e8c35a" stroke="${OL}" stroke-width="2"/>`;
-    // Boden
-    s += A.woodFloor(590, '#b88a5a', '#9a7048');
-    s += `<ellipse cx="560" cy="660" rx="260" ry="34" fill="#c2603a" opacity=".45"/><ellipse cx="560" cy="660" rx="230" ry="26" fill="none" stroke="#f4c542" stroke-width="3" stroke-dasharray="10 8" opacity=".6"/>`;
     s += A.vignette(0.32);
+    return s;
+  }
+
+  /** Wandhandlauf: an Wandhaltern befestigt, liegt hinter Fini */
+  function railing() {
+    let s = '';
+    const tread = (i) => [982 + i * 30, 594 - i * 44]; // Mitte der Trittfläche
+    const H = 84; // Höhe des Handlaufs über den Stufen
+    const [x0, y0] = tread(-0.25), [x1, y1] = tread(10.6);
+    // Wandhalter: runde Rosette an der Wand, gebogener Arm, Schale unter dem Handlauf
+    for (const i of [0.6, 3.6, 6.6, 9.6]) {
+      const [x, y] = tread(i), ry = y - H;
+      // schlichter Wandhalter: runde Platte an der Wand, kurzer Arm zum Handlauf
+      s += `<path d="M${x - 4},${ry + 24} V${ry + 4}" stroke="${OL}" stroke-width="5" stroke-linecap="round"/><path d="M${x - 4},${ry + 24} V${ry + 4}" stroke="#b9c0c9" stroke-width="2.4" stroke-linecap="round"/>`;
+      s += `<circle cx="${x - 4}" cy="${ry + 26}" r="5.5" fill="#c9ced6" stroke="${OL}" stroke-width="2"/>`;
+    }
+    // Handlauf aus Holz, unten mit Bogen zur Wand zurückgeführt
+    const d = `M${x0 - 6},${y0 - H + 22} Q${x0 - 8},${y0 - H} ${x0},${y0 - H} L${x1},${y1 - H}`;
+    s += `<path d="${d}" fill="none" stroke="${OL}" stroke-width="10" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#a8744a" stroke-width="6" stroke-linecap="round"/>`;
+    s += `<path d="M${x0 + 2},${y0 - H - 2} L${x1},${y1 - H - 2}" stroke="#d6a873" stroke-width="1.5" opacity=".8"/>`;
+    // Handlauf-Ende mit Wandrosette
+    s += `<circle cx="${x0 - 6}" cy="${y0 - H + 26}" r="5.5" fill="#c9ced6" stroke="${OL}" stroke-width="2"/>`;
     return s;
   }
 
