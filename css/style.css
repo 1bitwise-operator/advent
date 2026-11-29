@@ -406,3 +406,8 @@ body {
 #ending .panel { position: relative; z-index: 1; }
 @keyframes confettiFall { from { transform: translateY(0); } to { transform: translateY(110cqh); } }
 @keyframes confettiSpin { from { rotate: -40deg; margin-left: -1cqw; } to { rotate: 40deg; margin-left: 1cqw; } }
+
+/* Begrüßungs-Hinweis beim neuen Spiel */
+#welcome .panel { max-height: 92%; overflow-y: auto; }
+#welcome .welcome-text { font-size: 1.45cqw; line-height: 1.5; text-align: left; margin-bottom: 1.2cqw; }
+#welcome .welcome-text p { margin: .55cqw 0; }

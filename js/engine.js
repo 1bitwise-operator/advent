@@ -692,7 +692,7 @@
 
   function overlayOpen() {
     return !$('notes').classList.contains('hidden') || !$('menu').classList.contains('hidden') ||
-      !$('help').classList.contains('hidden') || !$('title').classList.contains('hidden') || !$('ending').classList.contains('hidden');
+      !$('help').classList.contains('hidden') || !$('title').classList.contains('hidden') || !$('ending').classList.contains('hidden') || !$('welcome').classList.contains('hidden');
   }
 
   function onStageClick(e, look) {

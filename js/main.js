@@ -12,6 +12,12 @@
     $('ending').classList.add('hidden');
     $('menu').classList.add('hidden');
     G.start(G.newState());
+    // erst der Begrüßungs-Hinweis, nach „Los geht’s!“ das Intro
+    $('welcome').classList.remove('hidden');
+  }
+
+  function startIntro() {
+    $('welcome').classList.add('hidden');
     G.run(G.intro);
   }
 
@@ -35,6 +41,7 @@
     $('btn-continue').addEventListener('click', continueGame);
     $('btn-help2').addEventListener('click', () => $('help').classList.remove('hidden'));
     $('btn-again').addEventListener('click', newGame);
+    $('btn-welcome').addEventListener('click', startIntro);
     // Rückfrage im Spiel selbst (confirm() wird in manchen Browsern unterdrückt)
     const showConfirm = (on) => { $('menu-main').classList.toggle('hidden', on); $('menu-confirm').classList.toggle('hidden', !on); };
     $('menu-restart').addEventListener('click', () => showConfirm(true));
