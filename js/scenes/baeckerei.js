@@ -153,13 +153,13 @@
     s += `<rect x="304" y="116" width="736" height="14" fill="#8a5a36" stroke="${OL}" stroke-width="3"/>`;
     // Kreideleiste
     s += `<rect x="448" y="138" width="388" height="36" fill="#2b2f2a" stroke="${OL}" stroke-width="2"/>`;
-    s += A.text(642, 163, 'Handwerk · Tradition · Liebe zum Detail', { fs: 17, fill: '#fff', font: 'Segoe Print, Comic Sans MS, cursive', maxw: 370 });
+    s += A.text(642, 163, 'Handwerk · Tradition · Liebe zum Detail', { fs: 17, fill: '#fff', font: 'Chalkboard SE, Short Stack, cursive', maxw: 370 });
     // Brotregal Mitte
     const kinds = ['laib', 'korn', 'hell', 'laib', 'korn', 'hell', 'laib'];
     [215, 290, 365].forEach((y, row) => {
       s += `<rect x="442" y="${y + 18}" width="400" height="10" fill="#a8744a" stroke="${OL}" stroke-width="2.5"/>`;
       for (let i = 0; i < 6; i++) s += bread(478 + i * 66, y, kinds[(i + row) % kinds.length], 0.92);
-      if (row < 2) for (const i of [0, 2]) s += `<rect x="${466 + i * 140}" y="${y + 29}" width="70" height="26" fill="#1d201c" stroke="#e9dcc4" stroke-width="1"/>` + A.text(501 + i * 140, y + 47, ['Dinkel', 'Bauern', 'Roggen'][(i + row) % 3], { fs: 13, fill: '#fff', font: 'Segoe Print, Comic Sans MS, cursive', maxw: 62 });
+      if (row < 2) for (const i of [0, 2]) s += `<rect x="${466 + i * 140}" y="${y + 29}" width="70" height="26" fill="#1d201c" stroke="#e9dcc4" stroke-width="1"/>` + A.text(501 + i * 140, y + 47, ['Dinkel', 'Bauern', 'Roggen'][(i + row) % 3], { fs: 13, fill: '#fff', font: 'Chalkboard SE, Short Stack, cursive', maxw: 62 });
     });
     // Seitenregale mit Brezn & Körben
     [[322, 230], [322, 330], [862, 230], [862, 330]].forEach(([x, y], i) => {
@@ -172,9 +172,9 @@
     s += A.wreath(642, 104, 20);
     // Kreidetafel Frühstück links an der Wand
     s += `<rect x="30" y="112" width="264" height="106" rx="4" fill="#2b2f2a" stroke="#8a5a36" stroke-width="6"/>`;
-    s += A.text(162, 142, 'Frühstück', { fs: 19, fill: '#fff', font: 'Segoe Print, Comic Sans MS, cursive', maxw: 240 });
-    s += A.text(162, 172, 'Kaffee · Kakao · Brezn', { fs: 14, fill: '#ffe7b8', font: 'Segoe Print, Comic Sans MS, cursive', maxw: 240 });
-    s += A.text(162, 198, 'Krapfen · Semmel · Weißwurst', { fs: 14, fill: '#ffe7b8', font: 'Segoe Print, Comic Sans MS, cursive', maxw: 240 });
+    s += A.text(162, 142, 'Frühstück', { fs: 19, fill: '#fff', font: 'Chalkboard SE, Short Stack, cursive', maxw: 240 });
+    s += A.text(162, 172, 'Kaffee · Kakao · Brezn', { fs: 14, fill: '#ffe7b8', font: 'Chalkboard SE, Short Stack, cursive', maxw: 240 });
+    s += A.text(162, 198, 'Krapfen · Semmel · Weißwurst', { fs: 14, fill: '#ffe7b8', font: 'Chalkboard SE, Short Stack, cursive', maxw: 240 });
     s += sideCounter();
     s += slidingDoor();
     // Boden

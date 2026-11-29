@@ -83,7 +83,7 @@
     s += `<path d="M280,250 h8 l-1,6 h-6 Z" fill="${light}" stroke="#3e372d" stroke-width="1"/>`;
     // Alterungsspuren und Beschriftung am weißen Rand
     s += `<rect x="257" y="211" width="80" height="66" fill="none" stroke="#5c5244" stroke-width="1"/><path d="M330,211 l7,9 V211 Z" fill="#d9ceb4"/>`;
-    s += A.text(297, 292, 'Grafing 1953', { fs: 10, fill: '#5a4a3a', font: 'Segoe Print, Comic Sans MS, cursive', maxw: 80 });
+    s += A.text(297, 292, 'Grafing 1953', { fs: 10, fill: '#5a4a3a', font: 'Chalkboard SE, Short Stack, cursive', maxw: 80 });
     return s + '</g>';
   }
 

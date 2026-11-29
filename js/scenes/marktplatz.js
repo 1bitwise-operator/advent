@@ -168,7 +168,7 @@
 
   /** Kreidetafel-Aufsteller (A-Ständer) vor dem Weltladen, steht auf dem Boden */
   function aufsteller() {
-    const font = 'Segoe Print, Comic Sans MS, cursive';
+    const font = 'Chalkboard SE, Short Stack, cursive';
     let s = A.shadow(1237, 550, 46);
     // hinteres Bein
     s += `<path d="M1226,462 L1214,550" stroke="${OL}" stroke-width="7" stroke-linecap="round"/><path d="M1226,462 L1214,550" stroke="#6b4128" stroke-width="3.5" stroke-linecap="round"/>`;

@@ -66,7 +66,7 @@
     s += shelf(220, 250, 500, Array.from({ length: 16 }, (_, i) => choco(['#c0392b', '#2f6fb5', '#f4c542', '#7b3fa0', '#2f8f8b', '#e8663d'][i % 6])));
     s += shelf(220, 330, 500, Array.from({ length: 10 }, (_, i) => tin(['#2f6e4a', '#c0392b', '#2f6fb5', '#e8663d', '#7b3fa0'][i % 5])));
     s += shelf(220, 410, 500, Array.from({ length: 8 }, () => basket));
-    s += A.text(470, 120, 'Kaffee · Schokolade · Tee', { fs: 16, fill: '#6b4128', font: 'Segoe Print, Comic Sans MS, cursive' });
+    s += A.text(470, 120, 'Kaffee · Schokolade · Tee', { fs: 16, fill: '#6b4128', font: 'Chalkboard SE, Short Stack, cursive' });
     // kleines Holzschränkchen, auf dem der Globus steht
     s += `<rect x="746" y="448" width="88" height="142" fill="#8a5a36" stroke="${OL}" stroke-width="3"/>`;
     s += `<rect x="738" y="440" width="104" height="12" rx="3" fill="#a8744a" stroke="${OL}" stroke-width="3"/>`;
@@ -79,7 +79,7 @@
     s += `<g transform="translate(790,380)"><path d="M-30,60 H30 M0,60 V36" stroke="${OL}" stroke-width="5"/><path d="M-30,60 H30 M0,60 V36" stroke="#c9a227" stroke-width="2.5"/><circle cx="0" cy="0" r="38" fill="#5aa0d8" stroke="${OL}" stroke-width="3"/><path d="M-26,-14 q10,-10 20,0 q6,12 -6,16 q-10,-2 -14,-16 Z M6,-26 q16,-4 22,10 q-4,18 -12,10 q-10,-6 -10,-20 Z M-8,14 q10,0 12,14 q-8,6 -14,-4 Z" fill="#7cc47a" stroke="${OL}" stroke-width="1.8"/><path d="M-40,0 A40,40 0 0 0 40,0" fill="none" stroke="#c9a227" stroke-width="3"/></g>`;
     // Poster
     s += `<rect x="760" y="110" width="140" height="180" fill="#fff7e8" stroke="${OL}" stroke-width="3" transform="rotate(-3 830 200)"/>`;
-    s += A.text(830, 160, 'Fair statt', { fs: 20, fill: '#2f6e4a', rot: -3, font: 'Segoe Print, Comic Sans MS, cursive' }) + A.text(830, 192, 'mehr!', { fs: 26, fill: '#c0392b', rot: -3, font: 'Segoe Print, Comic Sans MS, cursive' });
+    s += A.text(830, 160, 'Fair statt', { fs: 20, fill: '#2f6e4a', rot: -3, font: 'Chalkboard SE, Short Stack, cursive' }) + A.text(830, 192, 'mehr!', { fs: 26, fill: '#c0392b', rot: -3, font: 'Chalkboard SE, Short Stack, cursive' });
     s += `<path d="M800,230 q30,-30 60,0 q-30,30 -60,0 Z" fill="#7cc47a" stroke="${OL}" stroke-width="2"/><path d="M800,230 h60" stroke="${OL}" stroke-width="1.5"/>`;
     // Tür links
     s += `<rect x="20" y="320" width="110" height="270" fill="#2f6e4a" stroke="${OL}" stroke-width="4"/><rect x="36" y="336" width="78" height="120" fill="#3d4d7a" stroke="${OL}" stroke-width="3"/><path d="M36,436 q40,-14 78,0 V456 H36 Z" fill="#fff"/><circle cx="116" cy="470" r="6" fill="#e8c35a" stroke="${OL}" stroke-width="2"/>`;

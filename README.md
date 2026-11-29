@@ -48,6 +48,7 @@ Wer nicht weiterkommt, findet den kompletten Lösungsweg in [LOESUNG.md](LOESUNG
 
 - Reines HTML/CSS/JavaScript ohne Build-Schritt und ohne externe Abhängigkeiten
 - Alle Grafiken sind handgeschriebene SVGs im Comic-Stil (`js/art.js`, `js/characters.js`)
+- Handschrift: auf Apple-Geräten „Chalkboard SE“, sonst die mitgelieferte Schrift „Short Stack“ von Sorkin Type (SIL Open Font License, siehe `fonts/OFL.txt`)
 - Musik und Geräusche werden im Browser erzeugt (Web Audio API, `js/audio.js`), ganz ohne Audiodateien
 - Kleine eigene Adventure-Engine (`js/engine.js`): Szenen, Laufen mit Tiefenskalierung, Sprechblasen, Dialogbäume, Inventar mit Kombinationen, Merkzettel, Spielstand
 - Jede Szene ist eine eigene Datei in `js/scenes/`

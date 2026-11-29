@@ -1,4 +1,10 @@
 @charset "UTF-8";
+/* Mitgelieferte Handschrift (nur verwendet, wenn Chalkboard SE fehlt) */
+@font-face {
+  font-family: "Short Stack";
+  src: url("../fonts/ShortStack-Regular.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
 /* ===== Die Kufenkönigin von Grafing ===== */
 :root {
   --ink: #2a1f2d;
@@ -9,7 +15,8 @@
   --wood: #6b4128;
   --wood-dark: #4a2c1b;
   --font-ui: "Trebuchet MS", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --font-hand: "Segoe Print", "Chalkboard SE", "Bradley Hand", "Comic Sans MS", cursive;
+  /* Handschrift: auf Apple-Geräten Chalkboard SE, sonst die mitgelieferte Short Stack (SIL OFL, fonts/OFL.txt) */
+  --font-hand: "Chalkboard SE", "Short Stack", cursive;
 }
 
 * { box-sizing: border-box; }
