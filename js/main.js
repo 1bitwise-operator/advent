@@ -12,8 +12,16 @@
     $('ending').classList.add('hidden');
     $('menu').classList.add('hidden');
     G.start(G.newState());
-    // erst der Begrüßungs-Hinweis, nach „Los geht’s!“ das Intro
+    // erst der Begrüßungs-Hinweis (zwei Seiten), nach „Los geht’s!“ das Intro
+    showWelcomePage(1);
     $('welcome').classList.remove('hidden');
+  }
+
+  function showWelcomePage(n) {
+    $('welcome-1').classList.toggle('hidden', n !== 1);
+    $('welcome-2').classList.toggle('hidden', n !== 2);
+    $('btn-welcome-next').classList.toggle('hidden', n !== 1);
+    $('btn-welcome').classList.toggle('hidden', n !== 2);
   }
 
   function startIntro() {
@@ -42,6 +50,7 @@
     $('btn-help2').addEventListener('click', () => $('help').classList.remove('hidden'));
     $('btn-again').addEventListener('click', newGame);
     $('btn-welcome').addEventListener('click', startIntro);
+    $('btn-welcome-next').addEventListener('click', () => showWelcomePage(2));
     // Rückfrage im Spiel selbst (confirm() wird in manchen Browsern unterdrückt)
     const showConfirm = (on) => { $('menu-main').classList.toggle('hidden', on); $('menu-confirm').classList.toggle('hidden', !on); };
     $('menu-restart').addEventListener('click', () => showConfirm(true));

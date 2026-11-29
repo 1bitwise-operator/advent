@@ -259,7 +259,7 @@
         run: async () => {
           await G.say('resi', 'Dei Schlitten? Ja Moment... Im Juli bist du mit am Schlitten unterm Arm über’n Marktplatz g’rannt. Im JULI.');
           await G.say('resi', 'Mir ham uns alle g’wundert. Die Frau Ohmeier hat an Hitzeschlag vermutet.');
-          await G.say('resi', 'Rauf bist zum Speichl Gustl, in die alte Radlwerkstatt über’m Weltladen. „Kufen-Tuning!“ hast g’rufen.');
+          await G.say('resi', 'Rauf bist zum Ritzl Toni, in die alte Radlwerkstatt über’m Weltladen. „Kufen-Tuning!“ hast g’rufen.');
           await G.say('fini', 'Kufen-Tuning... Im Juli... Das klingt leider sehr nach mir.');
           G.flag('resi_told_sled');
           await G.say('resi', 'Und, bist überhaupt ang’meldet fürs Rennen? Der Wimmer is da streng wie a Finanzamt.');
@@ -292,7 +292,7 @@
             ['Die Frau Ohmeier hat a neue Schaufensterdeko. Sehr... religiös. Sehr... Kaschmir.', 'Mehr sag i ned. Doch, eins no: Kaschmir!'],
             ['Der Protzinger-Bua hat an Schlitten, der hat mehr kost’ als mei Auto.', 'Sei Vater hat a Sportg’schäft in München. Da gibt’s Schlitten mit Bluetooth. Wozu braucht a Schlitten Bluetooth?'],
             ['Der Herr Glöckl, der Mesner, schaut heut so bleich. Der sucht was. Den ganzen Vormittag scho.', 'Wenn a Mesner was sucht, is des nie was Kleines. Oder doch was Kleines, aber was Heiliges.'],
-            ['Der Gustl Speichl sortiert seit 2009 seine Schrauben. Er sagt, er is bald fertig.', 'Des sagt er seit 2011.'],
+            ['Der Ritzl Toni sortiert seit 2009 seine Schrauben. Er sagt, er is bald fertig.', 'Des sagt er seit 2011.'],
             ['Wusstest, dass 1942 drei Grafinger Buam die Kirchenglocken versteckt ham, damit’s ned eing’schmolzen werden?', 'In Grafing versteckt ma Sachen guat. Ganz guat. Manchmal zu guat. Gell, Fini?'],
           ];
           for (const l of lines[n]) await G.say('resi', l);
@@ -375,7 +375,7 @@
             geld: async () => { await G.say('resi', 'Behalt’s, Fini. Heut is ois aufs Haus. ...Außer des, was was kost’.'); },
             tasse: async () => { await G.say('resi', 'A Glühweintass’n? Die nimmt d’Gerti z’ruck, an der Glühweinbude. Da gibt’s Pfand!'); },
             lebkuchen: async () => { await G.say('resi', 'Den bringst der Ohmeier, gell? Ned dass’d den unterwegs aufisst.'); },
-            foto: async () => { await G.say('resi', '1953! Des is der alte Speichl, der Vater vom Gustl! Der hat damals die erste Kufen-Gaudi g’wonnen. Zeig’s dem Gustl, der freut si!'); },
+            foto: async () => { await G.say('resi', '1953! Des is der alte Ritzl, der Vater vom Toni! Der hat damals die erste Kufen-Gaudi g’wonnen. Zeig’s dem Toni, der freut si!'); },
             pokal: async () => { await G.say('resi', 'Die Goldene Kufe! Fini!! Jetzt kriagst dei Brezn!'); },
             '*': async () => { await G.say('resi', 'Fini, i bin Bäckerin, ned des Fundbüro. Obwohl... manchmal schon.'); },
           } },

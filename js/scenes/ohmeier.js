@@ -148,7 +148,7 @@
       { t: 'Haben Sie zufällig einen Helm?', if: f('met_wimmer') && !has('helm'),
         run: async () => {
           await G.say('ohmeier', 'Einen HELM? Chérie, bei Ohmeier tragen wir Hüte. Helme sind etwas für Menschen mit Plänen.');
-          await G.say('ohmeier', 'Fragen Sie den Gustl. Der hat so... Radl-Zeug. In Neonfarben. *schauder*');
+          await G.say('ohmeier', 'Fragen Sie den Toni. Der hat so... Radl-Zeug. In Neonfarben. *schauder*');
         } },
       { t: 'Was sagen Sie zu meinem Schneeanzug?', once: 'asked_suit',
         run: async () => {

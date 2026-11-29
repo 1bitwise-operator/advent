@@ -43,7 +43,7 @@
     },
     kufenschluessel: {
       name: 'Kufenschlüssel',
-      desc: 'Ein riesiger Schraubenschlüssel mit Gravur: „G. Speichl – Finger weg!“. Ups.',
+      desc: 'Ein riesiger Schraubenschlüssel mit Gravur: „T. Ritzl – Finger weg!“. Ups.',
       icon: ic(`<g transform="rotate(-40 40 40)"><rect x="34" y="22" width="12" height="46" rx="5" fill="#b9c1cc"/><path d="M28,8 Q40,2 52,8 L50,24 L44,22 L44,12 L36,12 L36,22 L30,24 Z" fill="#b9c1cc"/></g>`),
     },
     kerze: {
@@ -98,7 +98,7 @@
     },
     foto: {
       name: 'Altes Foto',
-      desc: 'Schwarz-weiß: ein strahlender Mann auf einem Holzschlitten. Hinten drauf: „Kufen-Gaudi 1953 – Sieger: Alois Speichl“.',
+      desc: 'Schwarz-weiß: ein strahlender Mann auf einem Holzschlitten. Hinten drauf: „Kufen-Gaudi 1953 – Sieger: Alois Ritzl“.',
       icon: ic(`<g transform="rotate(-6 40 40)"><rect x="14" y="16" width="52" height="46" fill="#f2ead8"/><rect x="20" y="22" width="40" height="30" fill="#8a8273"/><path d="M24,48 L56,48 M28,48 L24,52 M52,48 L56,52" stroke="#e9e2cf" stroke-width="2.5"/><circle cx="40" cy="34" r="5" fill="#e9e2cf" stroke="none"/><path d="M34,46 L40,38 L46,46" fill="#e9e2cf" stroke="none"/></g>`),
     },
     klingel: {
@@ -119,7 +119,7 @@
     },
     schlitten: {
       name: 'Renn-Schlitten „Blitzbirne“',
-      desc: () => 'Mein Schlitten! Frisch gewachst, mit Zimtduft und Turbo-Kufen.' + (G.f('bell_mounted') ? ' Und vorne dran: Gustls Glücksklingel. *Ding*' : '') + ' Wie der in meinen Rucksack passt? Frag nicht. Adventure-Physik.',
+      desc: () => 'Mein Schlitten! Frisch gewachst, mit Zimtduft und Turbo-Kufen.' + (G.f('bell_mounted') ? ' Und vorne dran: Tonis Glücksklingel. *Ding*' : '') + ' Wie der in meinen Rucksack passt? Frag nicht. Adventure-Physik.',
       get icon() { return G.state && G.f('bell_mounted') ? SLED_BELL : SLED; },
     },
     helm: {
@@ -149,7 +149,7 @@
   };
   G.combos['formular+stift'].real = true; // echte Kombination (verändert den Rucksack)
   G.combos['klingel+schlitten'] = async () => {
-    await G.say('fini', 'Gustls Glücksklingel an die Blitzbirne. Genau vorne an die Spitze. *schraub* *schraub*...');
+    await G.say('fini', 'Tonis Glücksklingel an die Blitzbirne. Genau vorne an die Spitze. *schraub* *schraub*...');
     G.take('klingel');
     G.flag('bell_mounted');
     if (window.Sound) Sound.play('klingel');
@@ -157,7 +157,7 @@
   };
   G.combos['klingel+schlitten'].real = true;
   G.combos['kerze+zimt'] = async () => {
-    await G.say('fini', 'Gustl hat gesagt, er rührt das zusammen. Wenn ICH Wachs schmelze, brennt am Ende halb Grafing. Schon wieder.');
+    await G.say('fini', 'Toni hat gesagt, er rührt das zusammen. Wenn ICH Wachs schmelze, brennt am Ende halb Grafing. Schon wieder.');
   };
   G.combos['handschuh+kaugummi'] = async () => {
     await G.say('fini', 'Den Kaugummi in den Handschuh? Dann hab ich nächste Woche einen Handschuh, der an meiner Hand festwächst. Praktisch. Aber eklig.');

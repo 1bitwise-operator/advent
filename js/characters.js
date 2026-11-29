@@ -377,7 +377,7 @@
     },
   });
 
-  // ---- Gustl Speichl, ehemaliger Radlhändler ----
+  // ---- Toni Ritzl, ehemaliger Radlhändler ----
   C.gustl = () => C.person({
     h: 352, r: 38, hip: 0.47, ws: 35, wh: 28, legW: 15, legX: 13, armW: 12,
     skin: '#eab896', top: '#8a6a45', pants: '#36507a', shoes: '#4a3022',

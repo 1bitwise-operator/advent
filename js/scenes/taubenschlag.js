@@ -57,7 +57,7 @@
     return s;
   }
 
-  /** Schwarz-Weiß-Foto von 1953: Alois Speichl jubelnd auf seinem Holzschlitten */
+  /** Schwarz-Weiß-Foto von 1953: Alois Ritzl jubelnd auf seinem Holzschlitten */
   function altesFoto() {
     const sep = '#6e6455', light = '#e9e0c9', mid = '#a99c84';
     let s = `<g transform="rotate(-5 297 252)">`;
@@ -96,7 +96,7 @@
   }
 
   async function lightUp() {
-    await G.say('fini', 'Gut, dass ich Gustls Lampe dabeihab. Kurbel, kurbel, kurbel...');
+    await G.say('fini', 'Gut, dass ich Tonis Lampe dabeihab. Kurbel, kurbel, kurbel...');
     G.flag('loft_lit');
     G.refresh();
     await G.wait(300);
@@ -243,8 +243,8 @@
         !f('foto_taken') && { name: 'Altes Foto', r: [246, 194, 104, 110], walk: [320, 650],
           look: 'Ein altes Schwarz-Weiß-Foto an einem Nagel. Ein Mann auf einem Holzschlitten, der strahlt wie ein Christbaum.',
           use: async () => {
-            await G.say('fini', 'Hinten steht was drauf: „Kufen-Gaudi 1953 – Sieger: Alois Speichl“.');
-            await G.say('fini', 'Speichl? Wie Gustl Speichl? Das muss ich ihm zeigen!');
+            await G.say('fini', 'Hinten steht was drauf: „Kufen-Gaudi 1953 – Sieger: Alois Ritzl“.');
+            await G.say('fini', 'Ritzl? Wie Toni Ritzl? Das muss ich ihm zeigen!');
             G.flag('foto_taken'); G.give('foto');
           } },
         { name: 'Kiste „Brieftauben-Post“', r: [790, 476, 190, 134], walk: [880, 660], look: '„Brieftauben-Post – seit 1953“. Die Grafinger nehmen ihre Tauben ernst.' },

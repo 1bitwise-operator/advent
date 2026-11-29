@@ -179,14 +179,14 @@ body {
   border-radius: 1cqw;
   padding: 1.2cqw 1.8cqw;
   font-family: var(--font-hand);
-  font-size: 1.7cqw;
+  font-size: 2cqw;
   line-height: 1.45;
   color: #fdf3d8;
   text-align: center;
   display: none;
   box-shadow: 0 .4cqw 2cqw rgba(0,0,0,.6);
 }
-#narration .more { display: block; margin-top: .5cqw; font-size: 1cqw; opacity: .7; font-family: var(--font-ui); }
+#narration .more { display: block; margin-top: .5cqw; font-size: 1.2cqw; opacity: .7; font-family: var(--font-ui); }
 
 #fade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity .35s; }
 #fade.on { opacity: 1; }
@@ -294,7 +294,7 @@ body {
 }
 .panel h2 { margin: 0 0 1.2cqw; font-size: 2.4cqw; }
 .panel button { display: block; width: 100%; margin: .7cqw 0; font-size: 1.6cqw !important; padding: .7cqw !important; }
-.help-list { text-align: left; font-size: 1.45cqw; line-height: 1.6; padding-left: 1.5cqw; margin: 0 0 1cqw; }
+.help-list { text-align: left; font-size: 1.8cqw; line-height: 1.5; padding-left: 1.5cqw; margin: 0 0 1cqw; }
 
 .paper {
   position: relative;
@@ -341,8 +341,8 @@ body {
 .title-buttons button { width: 26cqw; font-size: 1.9cqw !important; padding: .8cqw !important; }
 .title-note { margin-top: 1.6cqw; font-size: 1.2cqw; color: #ffe7b8; opacity: .85; text-shadow: 0 .1cqw .3cqw #000; }
 
-.ending-panel { max-width: 62%; }
-#ending-text { font-size: 1.5cqw; line-height: 1.55; text-align: left; margin-bottom: 1.2cqw; }
+.ending-panel { max-width: 88%; max-height: 94%; overflow-y: auto; padding-top: 1.4cqw !important; padding-bottom: 1.4cqw !important; }
+#ending-text { font-size: 1.8cqw; line-height: 1.55; text-align: left; margin-bottom: 1.2cqw; }
 #ending-text p { margin: .6cqw 0; }
 
 
@@ -385,7 +385,7 @@ body {
   transition: opacity .25s, transform .25s;
 }
 #inv-toast.show { opacity: 1; transform: translate(-50%, 0); }
-#help .panel { max-height: 94%; overflow-y: auto; }
+#help .panel { max-height: 94%; overflow-y: auto; max-width: 88%; padding-top: 1.4cqw; padding-bottom: 1.4cqw; }
 
 /* Rückfrage „Neues Spiel“ im Pause-Menü */
 #menu-confirm .confirm-note { margin: 0 0 1cqw; font-size: 1.5cqw; opacity: .8; }
@@ -408,6 +408,7 @@ body {
 @keyframes confettiSpin { from { rotate: -40deg; margin-left: -1cqw; } to { rotate: 40deg; margin-left: 1cqw; } }
 
 /* Begrüßungs-Hinweis beim neuen Spiel */
-#welcome .panel { max-height: 92%; overflow-y: auto; }
-#welcome .welcome-text { font-size: 1.45cqw; line-height: 1.5; text-align: left; margin-bottom: 1.2cqw; }
-#welcome .welcome-text p { margin: .55cqw 0; }
+#welcome .panel { max-height: 94%; overflow-y: auto; max-width: 68%; width: 68%; min-height: 48.5cqw; box-sizing: border-box; display: flex; flex-direction: column; }
+#welcome .panel button { margin-top: auto; }
+#welcome .welcome-text { font-size: 1.8cqw; line-height: 1.5; text-align: left; margin-bottom: 1.2cqw; }
+#welcome .welcome-text p { margin: 1.9cqw 0; }

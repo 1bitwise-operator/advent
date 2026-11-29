@@ -134,9 +134,9 @@
           await G.say('gerti', 'Den Dackel hab i z’ruckgeben. Des Gebiss ned, des hat koaner abg’holt.');
           await G.say('gerti', 'Frag doch mal die Resi im Kreitmampf. Die woaß alles, was in Grafing passiert. Meistens schon, bevor’s passiert.');
         } },
-      { t: 'Der Schraubenschlüssel... gehört der zufällig dem Gustl?', if: f('met_gustl') && !f('tap_fixed'),
+      { t: 'Der Schraubenschlüssel... gehört der zufällig dem Toni?', if: f('met_gustl') && !f('tap_fixed'),
         run: async () => {
-          await G.say('gerti', 'Freilich! Des is dem Gustl sei Kufenschlüssel. Hat er ma g’liehen, im Oktober.');
+          await G.say('gerti', 'Freilich! Des is dem Ritzl Toni sei Kufenschlüssel. Hat er ma g’liehen, im Oktober.');
           await G.say('fini', 'Den bräucht er aber zurück. Für MEINEN Schlitten. Für das RENNEN.');
           await G.say('gerti', 'Und i bräucht an Hahn, der dicht is. Wenn i loslass, tropft’s.');
           await G.say('gerti', 'Bring ma was, des des Loch stopft – dann kriagst’n. Ehrenwort von der Gerti.');
@@ -185,7 +185,7 @@
       await G.wait(400);
       await G.say('gerti', 'Ja Kruzitürken! Es tropft nimmer!');
       await G.say('gerti', 'Madl, du bist a Genie! A grausigs Genie, aber a Genie!');
-      await G.say('gerti', 'Da, nimm dem Gustl sei Schlüssel mit. Und sag eahm an schöna Gruß. Und dass’d Hahn jetzt nach Minze schmeckt.');
+      await G.say('gerti', 'Da, nimm dem Ritzl Toni sei Schlüssel mit. Und sag eahm an schöna Gruß. Und dass’d Hahn jetzt nach Minze schmeckt.');
       G.give('kufenschluessel');
       await G.say('fini', 'Mein Kaugummi. Er hat sein Leben für die gute Sache gegeben. Ich werde ihn nie vergessen. Wahrscheinlich bis morgen.');
     },
@@ -203,7 +203,7 @@
     prospekt: async () => {
       await G.say('gerti', 'A Schlitten mit Motor? Na, so was. Damit gehst zum Wimmer, Madl. Der kennt die Regeln.');
     },
-    kufenschluessel: async () => { await G.say('gerti', 'Na, na, den behalt’st jetzt! Den bringst dem Gustl!'); },
+    kufenschluessel: async () => { await G.say('gerti', 'Na, na, den behalt’st jetzt! Den bringst dem Toni!'); },
     zimt: async () => { await G.say('gerti', 'Die Zimtstang’ darfst behalten, Schatzerl. Gschenkt.'); },
     '*': async () => { await G.say('gerti', 'Was soll i denn damit, Madl? I hab scho a Gebiss und drei Handschuh.'); },
   };

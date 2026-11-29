@@ -236,7 +236,7 @@
 
   const gloecklItems = {
     christkind: returnChristkind,
-    foto: async () => { await G.say('gloeckl', 'Ah, des Foto vom alten Speichl! Des hing im Taubenschlag. Des g’hört eigentlich dem Gustl, find i.'); },
+    foto: async () => { await G.say('gloeckl', 'Ah, des Foto vom alten Ritzl! Des hing im Taubenschlag. Des g’hört eigentlich dem Ritzl Toni, find i.'); },
     prospekt: async () => { await G.say('gloeckl', 'A Motor? Am Schlitten?! Des is ja... direkt unchristlich. Zeig des dem Wimmer!'); },
     kerze: async () => { await G.say('gloeckl', 'A Bienenwachskerze! Die tät gut auf’n Altar passen... aber du brauchst’s für was anders, gell? Behalt’s.'); },
     broesel: async () => { await G.say('gloeckl', 'Die Brösel san für’n Gurrbert, ned für mi. Obwohl... na. Na! Für’n Gurrbert.'); },

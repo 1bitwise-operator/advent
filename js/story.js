@@ -10,7 +10,7 @@
     resi: { name: 'Resi (Bäckerei Kreitmampf)', color: '#3f6fb5' },
     ohmeier: { name: 'Frau Ohmeier', color: '#7b3fa0' },
     fairhuber: { name: 'Frau Fairhuber', color: '#4f8a4a' },
-    gustl: { name: 'Gustl Speichl', color: '#7a5a35' },
+    gustl: { name: 'Toni Ritzl', color: '#7a5a35' },
     gloeckl: { name: 'Mesner Glöckl', color: '#4a4658' },
     gerti: { name: 'Glühwein-Gerti', color: '#b8322b' },
     wimmer: { name: 'Rennleiter Wimmer', color: '#3f6b45' },
@@ -23,8 +23,8 @@
   G.tasks = [
     { text: 'Die 73. Grafinger Kufen-Gaudi gewinnen!!! (16 Uhr, Schlittenhang am Bärenbuckel)', done: () => f('won') },
     { text: 'Meinen Schlitten finden. Wo hab ich den bloß hingetan?!', done: () => f('met_gustl') },
-    { sub: true, text: 'Resi sagt, ich hab ihn im Sommer zum Gustl gebracht?! (Alte Radlwerkstatt, oben über dem Weltladen)', show: () => f('resi_told_sled'), done: () => f('met_gustl') },
-    { text: 'Gustl macht meinen Schlitten renntauglich, wenn ich ihm bringe:', show: () => f('met_gustl'), done: () => f('sled_done') },
+    { sub: true, text: 'Resi sagt, ich hab ihn im Sommer zum Toni gebracht?! (Alte Radlwerkstatt, oben über dem Weltladen)', show: () => f('resi_told_sled'), done: () => f('met_gustl') },
+    { text: 'Toni macht meinen Schlitten renntauglich, wenn ich ihm bringe:', show: () => f('met_gustl'), done: () => f('sled_done') },
     { sub: true, text: '... seinen Kufenschlüssel (hat Glühwein-Gerti)', show: () => f('met_gustl'), done: () => f('gave_schluessel') },
     { sub: true, text: '... eine Bienenwachskerze (gibt’s im Weltladen – aber ich hab kein Geld!)', show: () => f('met_gustl'), done: () => f('gave_kerze') },
     { sub: true, text: '... eine Zimtstange (für den „Geheimduft“?!)', show: () => f('met_gustl'), done: () => f('gave_zimt') },
@@ -42,7 +42,7 @@
     { sub: true, text: 'Gurrbert hat ihn ins Nest eingebaut. Er will Ersatz-Nestmaterial.', show: () => f('glove_seen'), done: () => f('glove_back') },
     { text: 'Beweisen, dass Konstantins Schlitten einen Motor hat!', show: () => f('cheat_suspected'), done: () => f('cheat_exposed') },
     { text: 'Startklar? Dann ab zum Rennleiter!', show: () => f('registered') && has('schlitten') && has('helm') && f('glove_back'), done: () => f('won') },
-    { text: '(Freiwillig) Gustl das alte Foto zeigen', show: () => has('foto') || f('foto_given'), done: () => f('foto_given') },
+    { text: '(Freiwillig) Toni das alte Foto zeigen', show: () => has('foto') || f('foto_given'), done: () => f('foto_given') },
   ];
 
   // ---------- Intro ----------
@@ -78,7 +78,7 @@
     if (window.Sound) Sound.music('title');
     const min = Math.max(1, Math.round(G.state.playMs / 60000));
     const extra = f('foto_given')
-      ? '<p>Gustl hängt das alte Foto seines Vaters neben den neuen Zeitungsartikel. Zwei Speichl-Schlitten, zwei Siege. Er hat dabei ein bisschen geweint. „Staub im Auge“, sagt er.</p>'
+      ? '<p>Toni hängt das alte Foto seines Vaters neben den neuen Zeitungsartikel. Zwei Ritzl-Schlitten, zwei Siege. Er hat dabei ein bisschen geweint. „Staub im Auge“, sagt er.</p>'
       : '<p>Irgendwo in einem Taubenschlag hängt noch ein altes Foto von 1953. Vielleicht findet es ja jemand beim nächsten Mal …</p>';
     document.getElementById('ending-text').innerHTML = `
       <p><b>Fini Brandl gewinnt die 73. Grafinger Kufen-Gaudi</b> – mit einem frisch gewachsten Holzschlitten, einem neongrünen Helm von 1987, zwei Handschuhen und einer Brieftaube als Anmeldebüro.</p>

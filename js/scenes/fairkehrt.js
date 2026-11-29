@@ -97,7 +97,7 @@
     // Schild an der Wand neben dem Geländer
     s += `<rect x="936" y="196" width="190" height="62" rx="4" fill="#fff7e8" stroke="${OL}" stroke-width="2.5"/>`;
     for (const [nx, ny] of [[946, 206], [1116, 206]]) s += `<circle cx="${nx}" cy="${ny}" r="3" fill="#9aa1ab" stroke="${OL}" stroke-width="1.2"/>`;
-    s += A.text(1031, 222, '↑ Speichls Radlwerkstatt', { fs: 15, fill: '#6b2a20', maxw: 176 }) + A.text(1031, 242, '(geschlossen seit 2009)', { fs: 13, fill: '#6b2a20', maxw: 176 });
+    s += A.text(1031, 222, '↑ Ritzls Radlwerkstatt', { fs: 15, fill: '#6b2a20', maxw: 176 }) + A.text(1031, 242, '(geschlossen seit 2009)', { fs: 13, fill: '#6b2a20', maxw: 176 });
     // Warnschild seitlich an der Treppe, neben der 3. Stufe (ragt nicht über die Stufen)
     s += `<rect x="1068" y="494" width="128" height="36" rx="3" fill="#f4c542" stroke="${OL}" stroke-width="2"/>`;
     for (const nx of [1075, 1189]) s += `<circle cx="${nx}" cy="512" r="2.5" fill="#9aa1ab" stroke="${OL}" stroke-width="1"/>`;
@@ -170,7 +170,7 @@
     await G.talk('fairhuber', () => [
       { t: 'Was ist eigentlich da oben, über dem Laden?', if: !f('met_gustl'),
         run: async () => {
-          await G.say('fairhuber', 'Die alte Radlwerkstatt vom Gustl Speichl. Offiziell hat er 2009 zugemacht.');
+          await G.say('fairhuber', 'Die alte Radlwerkstatt vom Toni Ritzl. Offiziell hat er 2009 zugemacht.');
           await G.say('fairhuber', 'Inoffiziell ist er jeden Tag da oben und sortiert Schrauben. Einfach die Treppe rauf. Die dritte Stufe knarzt wie ein Bär.');
           if (f('resi_told_sled')) await G.say('fini', 'Da muss mein Schlitten sein! Juli-Fini, was hast du dir nur dabei gedacht?');
         } },
@@ -195,7 +195,7 @@
         } },
       { t: 'Haben Sie einen Helm?', if: f('met_wimmer') && !has('helm'),
         run: async () => {
-          await G.say('fairhuber', 'Einen Helm? Nein... aber oben beim Gustl hängen bestimmt noch alte Radlhelme. Der wirft nie was weg.');
+          await G.say('fairhuber', 'Einen Helm? Nein... aber oben beim Toni hängen bestimmt noch alte Radlhelme. Der wirft nie was weg.');
         } },
       { t: 'Tschüss!', end: true, run: async () => { await G.say('fairhuber', 'Tschüss, Fini! Viel Glück beim Rennen. Fair bleiben!'); } },
     ]);
@@ -227,7 +227,7 @@
         { name: 'Poster', r: [756, 106, 150, 186], walk: [830, 640], look: '„Fair statt mehr!“ Ich glaube, das ist ein Wortspiel. Hier gibt’s viele Wortspiele. Sogar der Laden ist eins.' },
         { name: 'Wandteppich', r: [36, 86, 158, 230], walk: [200, 640], look: 'Ein bunter Wandteppich mit Zickzack-Muster. Wenn ich zu lange draufschaue, wird mir schwindlig. Auf eine gemütliche Art.' },
         { name: 'Zur Radlwerkstatt (nach oben)', r: [936, 196, 190, 62], walk: [990, 630],
-          look: '„Speichls Radlwerkstatt – geschlossen seit 2009.“ Und daneben: „3. Stufe knarzt!“ Gut zu wissen. Ich bin ja sehr leise. Nie.',
+          look: '„Ritzls Radlwerkstatt – geschlossen seit 2009.“ Und daneben: „3. Stufe knarzt!“ Gut zu wissen. Ich bin ja sehr leise. Nie.',
           exit: { to: 'radladen', x: 230, y: 650, face: 1 },
           use: climbUp },
         { name: 'Bienenwachskerzen', r: [320, 412, 130, 80], walk: [400, 640],

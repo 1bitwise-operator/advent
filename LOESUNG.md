@@ -5,7 +5,7 @@
 ## 1. Erste Hinweise
 
 1. **Marktplatz:** Die leere **Glühweintasse** von der Bank nehmen. Aus dem **Mülleimer** den Prospekt „TurboKufe X“ nehmen und im Rucksack ansehen (Rechtsklick).
-2. **Bäckerei Kreitmampf:** Mit **Resi** reden und nach dem Schlitten fragen → Der Schlitten ist beim Gustl in der alten Radlwerkstatt. Und: Man muss sich anmelden!
+2. **Bäckerei Kreitmampf:** Mit **Resi** reden und nach dem Schlitten fragen → Der Schlitten ist beim Toni in der alten Radlwerkstatt. Und: Man muss sich anmelden!
 3. **Schlittenhang** (rechts über den Marktplatz beim Kircherl): Mit **Rennleiter Wimmer** reden → Du bekommst das **Nachmeldeformular**. Er verlangt: Anmeldung per Brieftaube, einen Schlitten, zwei Handschuhe und einen Helm.
 
 ## 2. Der Schlüssel zum Taubenschlag
@@ -20,18 +20,18 @@
 
 ## 3. Der Schlitten
 
-11. **Glühweinbude** (links vom Marktplatz): Mit Gerti reden. **Tasse → Gerti** → 3 € Pfand. **Zimtglas** benutzen → Zimtstange. **Kaugummi → Glühweinkessel** (tropfender Hahn) → Gerti gibt dir Gustls **Kufenschlüssel**.
-12. **Weltladen → Treppe hinauf:** Mit **Gustl** reden. Er braucht Kufenschlüssel, Bienenwachs und Zimt. Nach einem **Helm** fragen. Die **Dynamo-Radllampe** vom Regal nehmen.
-13. **Kufenschlüssel** und **Zimtstange** an Gustl geben.
+11. **Glühweinbude** (links vom Marktplatz): Mit Gerti reden. **Tasse → Gerti** → 3 € Pfand. **Zimtglas** benutzen → Zimtstange. **Kaugummi → Glühweinkessel** (tropfender Hahn) → Gerti gibt dir Tonis **Kufenschlüssel**.
+12. **Weltladen → Treppe hinauf:** Mit **Toni** reden. Er braucht Kufenschlüssel, Bienenwachs und Zimt. Nach einem **Helm** fragen. Die **Dynamo-Radllampe** vom Regal nehmen.
+13. **Kufenschlüssel** und **Zimtstange** an Toni geben.
 14. **Weltladen:** Bei Frau Fairhuber eine **Bienenwachskerze** kaufen (mit den 3 € Pfand) → dazu gibt es gratis einen **Jutebeutel**.
-15. **Kerze → Gustl** → Er macht deinen Schlitten renntauglich.
+15. **Kerze → Toni** → Er macht deinen Schlitten renntauglich.
 
 ## 4. Anmeldung per Brieftaube
 
 16. **Marktplatz beim Kircherl:** **Schlüssel → kleine Holztür**. Mit der Lampe wird es im Taubenschlag hell.
 17. **Jutebeutel → Gurrbert** → Er tauscht ihn gegen deinen **rechten Handschuh**, den er ins Nest eingebaut hatte.
 18. **Brezn-Brösel → Gurrbert**, danach **ausgefülltes Formular → Gurrbert** → Er fliegt los.
-19. *(Freiwillig)* Das **alte Foto** vom Balken nehmen und Gustl zeigen → Glücksklingel.
+19. *(Freiwillig)* Das **alte Foto** vom Balken nehmen und Toni zeigen → Glücksklingel.
 20. **Schlittenhang:** Mit Wimmer reden → **Startnummer 13**.
 
 ## 5. Das Rennen

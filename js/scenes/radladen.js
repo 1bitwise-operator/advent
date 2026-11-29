@@ -39,7 +39,7 @@
     s += `<rect x="430" y="298" width="240" height="14" fill="#a8744a" stroke="${OL}" stroke-width="3"/>`;
     // Plakat & Kalender
     s += `<rect x="330" y="110" width="100" height="140" fill="#f4ead6" stroke="${OL}" stroke-width="3" transform="rotate(-4 380 180)"/>`;
-    s += A.text(380, 140, 'SPEICHLS', { fs: 15, fill: '#c0392b', rot: -4, maxw: 88 }) + A.text(380, 158, 'RADL-', { fs: 15, fill: '#c0392b', rot: -4, maxw: 88 }) + A.text(380, 176, 'WERKSTATT', { fs: 14, fill: '#c0392b', rot: -4, maxw: 88 }) + A.text(380, 236, 'seit 1961', { fs: 13, fill: OL, rot: -4, maxw: 88 });
+    s += A.text(380, 140, 'RITZLS', { fs: 15, fill: '#c0392b', rot: -4, maxw: 88 }) + A.text(380, 158, 'RADL-', { fs: 15, fill: '#c0392b', rot: -4, maxw: 88 }) + A.text(380, 176, 'WERKSTATT', { fs: 14, fill: '#c0392b', rot: -4, maxw: 88 }) + A.text(380, 236, 'seit 1961', { fs: 13, fill: OL, rot: -4, maxw: 88 });
     s += `<g transform="rotate(-4 380 200)">${bike(380, 204, 0.28, '#2f6fb5')}</g>`;
     s += `<rect x="690" y="130" width="70" height="90" fill="#fff" stroke="${OL}" stroke-width="2.5"/><rect x="690" y="130" width="70" height="22" fill="#c0392b" stroke="${OL}" stroke-width="2.5"/>` + A.text(725, 146, 'DEZ 2009', { fs: 11, fill: '#fff' });
     for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) s += `<rect x="${695 + c * 10.5}" y="${158 + r * 14}" width="8" height="10" fill="#eee" stroke="${OL}" stroke-width=".6"/>`;
@@ -130,15 +130,15 @@
     G.setActor('gustl', { flip: false });
     await G.say('gustl', '*schraub* *klopf* *zisch*');
     await G.say('fini', 'Was machen Sie da?');
-    await G.say('gustl', 'Wachs schmelzen, Zimt rein, rühren. Altes Speichl-Familienrezept. Dann auf die Kufen. Dünn. Mit Liebe.');
+    await G.say('gustl', 'Wachs schmelzen, Zimt rein, rühren. Altes Ritzl-Familienrezept. Dann auf die Kufen. Dünn. Mit Liebe.');
     await G.say('gustl', '*schab* *schab* *poliert*');
     G.flag('sled_done');
     G.refresh();
     await G.wait(300);
-    await G.say('gustl', 'Fertig! Dei „Blitzbirne“. Frisch g’wachst mit Speichl’schem Zimtwachs.');
+    await G.say('gustl', 'Fertig! Dei „Blitzbirne“. Frisch g’wachst mit Ritzl’schem Zimtwachs.');
     await G.say('gustl', 'Die schnellsten Kufen diesseits von Ebersberg. Und sie riechen nach Weihnachten. Da verlieren die andern den Mut.');
     G.give('schlitten');
-    await G.say('fini', 'Psychologische Kriegsführung mit Zimt. Gustl, Sie sind ein Genie!');
+    await G.say('fini', 'Psychologische Kriegsführung mit Zimt. Toni, Sie sind ein Genie!');
     await G.say('gustl', 'I woaß. Aber sag’s ned weiter, sonst wollen’s alle.');
   }
 
@@ -206,7 +206,7 @@
           await G.say('fini', 'Seit wann?');
           await G.say('gustl', 'Seit 2011.');
         } },
-      { t: 'Bis später, Gustl!', end: true, run: async () => { await G.say('gustl', 'Pfiat di, Fini. Und vergiss ned, was’d vergessen hast!'); } },
+      { t: 'Bis später, Toni!', end: true, run: async () => { await G.say('gustl', 'Pfiat di, Fini. Und vergiss ned, was’d vergessen hast!'); } },
     ]);
   }
 
@@ -232,7 +232,7 @@
       await G.say('gustl', 'Des... des is mei Vater. 1953. Auf seim Schlitten.');
       await G.say('gustl', 'Wo hast des her? ... Im Taubenschlag? Da hat’s der alte Taubenvater aufg’hängt. Und i such’s seit vierzig Jahr.');
       await G.say('gustl', '...');
-      await G.say('fini', 'Gustl? Weinen Sie?');
+      await G.say('fini', 'Toni? Weinen Sie?');
       await G.say('gustl', 'Na. Staub im Aug. Is a staubige Werkstatt.');
       await G.say('gustl', 'Da, nimm des. Die Klingel war an seim Schlitten. Bringt Glück. Häng’s dir an die Blitzbirne.');
       G.give('klingel');
@@ -248,7 +248,7 @@
   };
 
   G.scenes.radladen = {
-    title: 'Speichls alte Radlwerkstatt',
+    title: 'Ritzls alte Radlwerkstatt',
     walk: { x1: 200, x2: 1160, y1: 622, y2: 704, s1: 0.92, s2: 1.0 },
     entry: { x: 230, y: 650 },
     draw: room,
@@ -261,8 +261,8 @@
     hotspots(st) {
       return [
         { name: 'Gaubenfenster', r: [440, 110, 220, 190], walk: [550, 640], look: ['Von hier oben sieht man über die Dächer von Grafing. Alles verschneit.', 'Irgendwo da draußen wartet der Bärenbuckel. Und die Goldene Kufe. Und hoffentlich kein Schnupfen.'] },
-        { name: 'Werbeplakat', r: [334, 114, 92, 132], walk: [380, 640], look: '„Speichls Radlwerkstatt – seit 1961“. Das Plakat ist älter als meine Eltern. Und besser erhalten.' },
-        { name: 'Kalender', r: [686, 126, 78, 98], walk: [720, 640], look: 'Ein Kalender vom Dezember 2009. Gustl hat die Zeit einfach angehalten. Ich wünschte, das könnte ich vor Mathe-Tests auch.' },
+        { name: 'Werbeplakat', r: [334, 114, 92, 132], walk: [380, 640], look: '„Ritzls Radlwerkstatt – seit 1961“. Das Plakat ist älter als meine Eltern. Und besser erhalten.' },
+        { name: 'Kalender', r: [686, 126, 78, 98], walk: [720, 640], look: 'Ein Kalender vom Dezember 2009. Toni hat die Zeit einfach angehalten. Ich wünschte, das könnte ich vor Mathe-Tests auch.' },
         { name: 'Werkzeugwand', r: [800, 110, 170, 220], walk: [880, 640],
           look: () => f('gave_schluessel') ? 'Die Werkzeugwand. Der Kufenschlüssel hängt wieder an seinem Platz. Alles ist gut in der Welt der Werkzeuge.'
             : ['Eine Lochwand mit Werkzeugen. Ganz rechts ist nur ein gestrichelter Umriss.', 'Da fehlt ein riesiger Schraubenschlüssel. Ich hab ihn nicht genommen. Glaub ich. Diesmal wirklich nicht.'] },
@@ -272,29 +272,29 @@
           look: 'Ein neongrüner Fahrradhelm. Ich bin nicht sicher, ob er schützt oder ob man nur nicht hinschauen kann.',
           use: async () => {
             if (!f('met_wimmer')) { await G.say('fini', 'Wozu bräuchte ich einen Helm? Ich fahr doch Schlitten, nicht Fahrrad. ...Oder?'); return; }
-            await G.say('fini', 'Gustl, darf ich den Helm haben? Wegen Paragraph 11. Helmpflicht.');
+            await G.say('fini', 'Toni, darf ich den Helm haben? Wegen Paragraph 11. Helmpflicht.');
             await G.say('gustl', 'Freilich! Neongrün, Baujahr 1987. Sicherer als a Banktresor.');
             G.flag('helm_given'); G.give('helm');
           } },
         !has('lampe') && !f('lampe_taken') && { name: 'Dynamo-Radllampe', r: [164, 270, 76, 64], walk: [200, 640],
           look: 'Eine alte rote Fahrradlampe mit Handkurbel. Leuchtet, wenn man kurbelt. Wie ein Hamsterrad, nur heller.',
           use: async () => {
-            await G.say('fini', 'Darf ich mir die Lampe ausleihen, Gustl?');
+            await G.say('fini', 'Darf ich mir die Lampe ausleihen, Toni?');
             await G.say('gustl', 'Nimm’s mit! Baujahr ’79. Musst halt kurbeln, dann leucht’s.');
             G.flag('lampe_taken'); G.give('lampe');
             if (!f('loft_dark_seen')) await G.say('fini', 'Man weiß ja nie, wann man im Dunkeln steht. Bei mir eher öfter.');
           } },
         { name: 'Werkbank', r: [560, 450, 400, 160], walk: [700, 650],
           look: () => f('sled_done') ? 'Die Werkbank. Leer. Meine Blitzbirne ist bereit für den Ruhm.'
-            : ['Mein Schlitten! Die „Blitzbirne“! Kopfüber auf der Werkbank.', 'Die Kufen sind ein bisschen rostig. Gustl sagt, ihm fehlen noch drei Sachen.'],
+            : ['Mein Schlitten! Die „Blitzbirne“! Kopfüber auf der Werkbank.', 'Die Kufen sind ein bisschen rostig. Toni sagt, ihm fehlen noch drei Sachen.'],
           use: async () => {
             if (f('sled_done')) { await G.say('fini', 'Hier gibt’s nichts mehr zu tun. Außer Staub. Viel Staub.'); return; }
-            await G.say('fini', 'Ich will nicht an Gustls Arbeit rumpfuschen. Wenn ICH an Kufen schraube, fallen hinterher Teile vom Himmel.');
+            await G.say('fini', 'Ich will nicht an Tonis Arbeit rumpfuschen. Wenn ICH an Kufen schraube, fallen hinterher Teile vom Himmel.');
           },
           items: { kerze: gustlItems.kerze, zimt: gustlItems.zimt, kufenschluessel: gustlItems.kufenschluessel } },
         { name: "Altes Rennrad", r: [1025, 450, 255, 150], walk: [1080, 660], look: "Ein altes rotes Rennrad mit Staubschicht. Es wartet auf den Frühling. Seit 2009." },
-        { name: 'Gustl Speichl', r: [925, 262, 105, 400], walk: [860, 668], face: 'r',
-          look: 'Gustl Speichl. Groß, dünn, freundlich, mit Hut. Er hat Hände, die aussehen, als könnten sie aus einer Gabel ein Fahrrad bauen.',
+        { name: 'Toni Ritzl', r: [925, 262, 105, 400], walk: [860, 668], face: 'r',
+          look: 'Toni Ritzl. Freundlich und bekannt für seine Hilfsbereitschaft. Er hat Hände, die aussehen, als könnten sie aus einer Gabel ein Fahrrad bauen.',
           use: gustlTalk,
           items: gustlItems },
         { name: 'Treppe runter zum Weltladen', p: [40, 600, 180, 600, 150, 690, 0, 690, 0, 640], walk: [220, 650], exit: { to: 'fairkehrt', x: 1252, y: 198, face: -1 } },
