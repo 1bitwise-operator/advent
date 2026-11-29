@@ -66,7 +66,7 @@
     s += shelf(220, 250, 500, Array.from({ length: 16 }, (_, i) => choco(['#c0392b', '#2f6fb5', '#f4c542', '#7b3fa0', '#2f8f8b', '#e8663d'][i % 6])));
     s += shelf(220, 330, 500, Array.from({ length: 10 }, (_, i) => tin(['#2f6e4a', '#c0392b', '#2f6fb5', '#e8663d', '#7b3fa0'][i % 5])));
     s += shelf(220, 410, 500, Array.from({ length: 8 }, () => basket));
-    s += A.text(470, 120, 'Kaffee · Schokolade · Tee', { fs: 16, fill: '#6b4128', font: 'Chalkboard SE, Short Stack, cursive' });
+    s += A.text(470, 109, 'Kaffee · Schokolade · Tee', { fs: 16, fill: '#6b4128', font: 'Chalkboard SE, Short Stack, cursive' });
     // kleines Holzschränkchen, auf dem der Globus steht
     s += `<rect x="746" y="448" width="88" height="142" fill="#8a5a36" stroke="${OL}" stroke-width="3"/>`;
     s += `<rect x="738" y="440" width="104" height="12" rx="3" fill="#a8744a" stroke="${OL}" stroke-width="3"/>`;
