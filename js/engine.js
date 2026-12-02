@@ -333,10 +333,10 @@
     });
   };
 
-  G.narrate = function (text) {
+  G.narrate = function (text, more) {
     if (G.fast) { if (G.log) G.log.push("[Erzähler] " + text); return Promise.resolve(); }
     return new Promise((resolve) => {
-      narrationEl.innerHTML = text + '<span class="more">(klicken zum Weiterlesen)</span>';
+      narrationEl.innerHTML = text + '<span class="more">(' + (more || 'klicken zum Weiterlesen') + ')</span>';
       narrationEl.style.display = 'block';
       // Erzähltexte bleiben stehen, bis geklickt wird (kein Zeitablauf)
       let done = false;
@@ -570,6 +570,7 @@
   }
   G.abort = function () {
     G.gen++;
+    document.querySelectorAll('.hint-pulse').forEach((el) => el.classList.remove('hint-pulse')); // rote Intro-Hervorhebungen beenden
     trackers.length = 0;
     runToken++;
     G.chooseQueue = null;
@@ -696,6 +697,7 @@
   }
 
   function onStageClick(e, look) {
+    look = !!look !== (G.mode === 'look'); // Ansehen-Modus tauscht die Belegung der Maustasten
     if (overlayOpen()) return;
     if (Date.now() - lastDragEnd < 350) return; // Klick, der nur das Loslassen eines gezogenen Gegenstands war
     if (G.endChoice) { G.endChoice(); return; }
@@ -704,7 +706,7 @@
     const h = hotspotFromEvent(e);
     const [x, y] = toStage(e);
     if (h) {
-      if (look || G.mode === 'look') { if (G.selected) selectItem(null); G.run(() => doLook(h)); return; }
+      if (look) { if (G.selected) selectItem(null); G.run(() => doLook(h)); return; }
       if (G.selected) { const it = G.selected; selectItem(null); G.run(() => doUseItem(it, h)); return; }
       G.run(() => doInteract(h));
       return;
@@ -719,7 +721,8 @@
     const slot = e.target.closest('.slot');
     if (!slot || G.busy || overlayOpen()) { if (G.busy && skipFn) skipFn(); return; }
     const id = slot.dataset.id;
-    if (look || G.mode === 'look') { selectItem(null); G.run(() => lookItem(id)); return; }
+    look = !!look !== (G.mode === 'look'); // Ansehen-Modus tauscht die Belegung der Maustasten
+    if (look) { selectItem(null); G.run(() => lookItem(id)); return; }
     if (G.selected && G.selected !== id) { const a = G.selected; selectItem(null); G.run(() => doCombine(a, id)); return; }
     if (G.selected === id) { selectItem(null); return; }
     selectItem(id);
@@ -818,7 +821,16 @@
   }, 1000);
 
   // ---------- Start ----------
+  // ---------- Maus oder Touch? (für passende Steuerungshinweise) ----------
+  G.touch = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+  function applyInputClass() { document.body.classList.toggle('touch', G.touch); }
+  document.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'touch' && !G.touch) { G.touch = true; applyInputClass(); }
+    else if (e.pointerType === 'mouse' && G.touch) { G.touch = false; applyInputClass(); }
+  }, { capture: true, passive: true });
+
   G.init = function () {
+    applyInputClass();
     svg = $('stage'); layerBg = $('layer-bg'); layerActors = $('layer-actors'); layerFg = $('layer-fg'); layerHot = $('layer-hot');
     bubbles = $('bubbles'); hoverLabel = $('hover-label'); invEl = $('inventory'); choicesEl = $('choices');
     narrationEl = $('narration'); fadeEl = $('fade'); dragEl = $('drag-item'); sceneTitleEl = $('scene-title');

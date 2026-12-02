@@ -60,17 +60,22 @@
     await G.say('fini', 'Okay. Kein Grund zur Panik. Ich hab ihn bestimmt nur kurz irgendwo hingestellt. Irgendwann im letzten Jahr. Irgendwo in Grafing.');
     await G.say('fini', 'Ich schreib’s mir auf. Auf meinen Merkzettel. Den ich diesmal NICHT verliere.');
     G.flag('intro_done');
-    // die beiden Knöpfe oben links kurz aufblinken lassen
-    for (const id of ['btn-notes', 'btn-mode']) {
-      const b = document.getElementById(id);
-      b.classList.remove('pulse'); void b.offsetWidth; b.classList.add('pulse');
-    }
-    await G.narrate('Linksklick: hingehen, benutzen, reden. Rechtsklick (oder Knopf „✋/👁“): ansehen.<br>Oben links liegt Finis <b>Merkzettel</b> – falls sie mal wieder vergisst, was sie vorhatte.');
-    // Rucksack (Inventarleiste) kurz aufleuchten lassen
+    // Steuerungshinweise (je nach Maus oder Touch), das jeweilige Bedienelement blinkt rot
+    const hint = (el) => { el.classList.remove('hint-pulse'); void el.offsetWidth; el.classList.add('hint-pulse'); };
+    const btnMode = document.getElementById('btn-mode'), btnNotes = document.getElementById('btn-notes');
     const inv = document.getElementById('inventory');
-    inv.classList.remove('pulse-inv'); void inv.offsetWidth; inv.classList.add('pulse-inv');
-    await G.narrate('Unten ist Finis <b>Rucksack</b>. Gegenstände <b>benutzen</b>: aus dem Rucksack ziehen und auf einer Person oder einem Ding in der Szene loslassen.<br><b>Kombinieren</b>: einen Gegenstand auf einen anderen im Rucksack ziehen. Mit Rechtsklick auf einen Gegenstand schaut Fini ihn sich genauer an.');
-    inv.classList.remove('pulse-inv');
+    hint(btnMode);
+    await G.narrate(G.touch
+      ? 'Tippe im <b>✋ Benutzen</b>-Modus auf etwas: hingehen, benutzen, reden.<br>Tippe im <b>👁 Ansehen</b>-Modus auf etwas: genauer ansehen.<br>Zwischen den beiden Modi wechselst du mit dem Knopf <b>✋/👁</b> oben links.'
+      : '<b>Linksklick</b>: hingehen, benutzen, reden.<br><b>Rechtsklick</b>: genauer ansehen.<br>Der Knopf <b>✋ Benutzen / 👁 Ansehen</b> oben links tauscht die Belegung der beiden Maustasten.');
+    btnMode.classList.remove('hint-pulse');
+    hint(btnNotes);
+    await G.narrate('Oben links liegt außerdem Finis <b>📝 Merkzettel</b> – falls sie mal wieder vergisst, was sie vorhatte.');
+    btnNotes.classList.remove('hint-pulse');
+    hint(inv);
+    await G.narrate('Unten ist Finis <b>🎒 Rucksack</b>. Gegenstände <b>benutzen</b>: aus dem Rucksack ' + (G.touch ? 'mit dem Finger ' : '') + 'ziehen und auf einer Person oder einem Ding in der Szene loslassen.<br><b>Kombinieren</b>: einen Gegenstand auf einen anderen im Rucksack ziehen.<br>'
+      + (G.touch ? 'Im <b>👁 Ansehen</b>-Modus genügt ein Tipp auf einen Gegenstand, und Fini schaut ihn sich genauer an.' : 'Mit <b>Rechtsklick</b> auf einen Gegenstand schaut Fini ihn sich genauer an.'), 'klicken zum Schließen');
+    inv.classList.remove('hint-pulse');
   };
 
   // ---------- Ende ----------
