@@ -17,11 +17,16 @@
     combos: {},
     tasks: [],
     state: null,
-    busy: false,
     mode: 'use',
     selected: null,
     debug: /debug/.test(location.hash),
   };
+  // Läuft gerade ein Skript (Dialog, Gespräch, Laufen zu einem Ziel)? Dann reagiert die Szene nicht auf Zeigen/Klicken.
+  let busyFlag = false;
+  Object.defineProperty(G, 'busy', {
+    get: () => busyFlag,
+    set: (v) => { busyFlag = !!v; if (document.body) document.body.classList.toggle('busy', busyFlag); },
+  });
 
   // ---------- DOM ----------
   const $ = (id) => document.getElementById(id);
@@ -700,7 +705,7 @@
     look = !!look !== (G.mode === 'look'); // Ansehen-Modus tauscht die Belegung der Maustasten
     if (overlayOpen()) return;
     if (Date.now() - lastDragEnd < 350) return; // Klick, der nur das Loslassen eines gezogenen Gegenstands war
-    if (G.endChoice) { G.endChoice(); return; }
+    if (G.endChoice) return; // während der Dialogauswahl reagiert die Szene nicht
     if (G.busy) { if (skipFn) skipFn(); return; }
     if (G.inputLock) return;
     const h = hotspotFromEvent(e);
@@ -723,9 +728,9 @@
     const id = slot.dataset.id;
     look = !!look !== (G.mode === 'look'); // Ansehen-Modus tauscht die Belegung der Maustasten
     if (look) { selectItem(null); G.run(() => lookItem(id)); return; }
-    if (G.selected && G.selected !== id) { const a = G.selected; selectItem(null); G.run(() => doCombine(a, id)); return; }
-    if (G.selected === id) { selectItem(null); return; }
-    selectItem(id);
+    // Gegenstände werden nur noch gezogen (Maustaste bzw. Finger gedrückt halten), ein einfacher Klick wählt nichts aus
+    selectItem(null);
+    showToast(G.touch ? 'Zum Benutzen: Gegenstand mit dem Finger ziehen.' : 'Zum Benutzen: Gegenstand mit gedrückter Maustaste ziehen.');
   }
 
   // ---------- Ziehen im Rucksack ----------
