@@ -10,7 +10,7 @@ Grafing bei München, Advent. Auf dem Marktplatz duftet der Christkindlmarkt, un
 
 Blöd nur: Sie weiß nicht mehr, wo ihr Schlitten ist. Angemeldet ist sie auch nicht – und das geht laut Satzung von 1953 nur per Brieftaube. Außerdem fehlt ihr ein Handschuh, ein Helm … und irgendwas stimmt mit dem Hightech-Schlitten von Konstantin Protzinger nicht.
 
-Spielzeit: etwa 20–30 Minuten.
+Spielzeit: etwa 20–60 Minuten.
 
 Vor dem Spiel kommt eine Passwortseite. Das Passwort bekommst du von der Person, die dir den Link geschickt hat.
 

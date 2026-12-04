@@ -418,9 +418,9 @@ body {
 @keyframes confettiSpin { from { rotate: -40deg; margin-left: -1cqw; } to { rotate: 40deg; margin-left: 1cqw; } }
 
 /* Begrüßungs-Hinweis beim neuen Spiel */
-#welcome .panel { max-height: 94%; overflow-y: auto; max-width: 68%; width: 68%; min-height: 48.5cqw; box-sizing: border-box; display: flex; flex-direction: column; }
-#welcome .panel button { margin-top: auto; }
-#welcome .welcome-text { font-size: 1.8cqw; line-height: 1.5; text-align: left; margin-bottom: 1.2cqw; }
+#welcome .panel { max-height: 94%; overflow-y: auto; max-width: 68%; width: 68%; box-sizing: border-box; }
+#welcome .welcome-text { font-size: 1.8cqw; line-height: 1.5; text-align: left; margin-bottom: 5.4cqw; } /* zwei Zeilen Abstand zum Knopf */
+#welcome .welcome-text p:last-child { margin-bottom: 0; }
 #welcome .welcome-text p { margin: 1.9cqw 0; }
 
 /* Maus oder Touch: passende Hinweise zeigen */
