@@ -686,6 +686,8 @@
   function onMove(e) {
     dragEl.style.left = e.clientX + 'px';
     dragEl.style.top = e.clientY + 'px';
+    // Beschriftung nur beim Zeigen mit der Maus – bei Touch gibt es kein „Darüberfahren“
+    if (e.pointerType && e.pointerType !== 'mouse') { hoverLabel.style.display = 'none'; return; }
     if (G.busy || overlayOpen()) { hoverLabel.style.display = 'none'; return; }
     const h = hotspotFromEvent(e);
     if (!h) { hoverLabel.style.display = 'none'; return; }
@@ -727,7 +729,8 @@
     if (!slot || G.busy || overlayOpen()) { if (G.busy && skipFn) skipFn(); return; }
     const id = slot.dataset.id;
     look = !!look !== (G.mode === 'look'); // Ansehen-Modus tauscht die Belegung der Maustasten
-    if (look) { selectItem(null); G.run(() => lookItem(id)); return; }
+    // stopPropagation: derselbe Klick darf nicht weiter zur Leiste und dort den gerade gestarteten Text überspringen
+    if (look) { e.stopPropagation(); selectItem(null); G.run(() => lookItem(id)); return; }
     // Gegenstände werden nur noch gezogen (Maustaste bzw. Finger gedrückt halten), ein einfacher Klick wählt nichts aus
     selectItem(null);
     showToast(G.touch ? 'Zum Benutzen: Gegenstand mit dem Finger ziehen.' : 'Zum Benutzen: Gegenstand mit gedrückter Maustaste ziehen.');
