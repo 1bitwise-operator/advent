@@ -419,7 +419,9 @@ body {
 
 /* Begrüßungs-Hinweis beim neuen Spiel */
 #welcome .panel { max-height: 94%; overflow-y: auto; max-width: 68%; width: 68%; box-sizing: border-box; }
-#welcome .welcome-text { font-size: 1.8cqw; line-height: 1.5; text-align: left; margin-bottom: 5.4cqw; } /* zwei Zeilen Abstand zum Knopf */
+#welcome .panel h2 { margin-bottom: 3.2cqw; } /* etwas mehr Luft unter dem Titel */
+#welcome .welcome-text { font-size: 1.8cqw; line-height: 1.5; text-align: left; margin-bottom: 3.6cqw; } /* Text etwas mittiger zwischen Titel und Knopf */
+#welcome .welcome-text p:first-child { margin-top: 0; }
 #welcome .welcome-text p:last-child { margin-bottom: 0; }
 #welcome .welcome-text p { margin: 1.9cqw 0; }
 
