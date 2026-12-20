@@ -322,18 +322,22 @@
       if (el) el.classList.add('talking');
       const stopBabble = window.Sound ? Sound.babble(who, text) : () => {};
       if (G.log) G.log.push((NAMES[who] ? NAMES[who].name : who) + ': ' + text);
-      const dur = G.fast ? 5 : (opts.dur || clamp(900 + text.replace(/<[^>]+>/g, '').length * 52, 1700, 8500));
+      // Sprechblasen bleiben stehen, bis geklickt/getippt wird. Nur Zurufe mit fester Dauer (opts.dur,
+      // z. B. Kommentare während der Rennanimation) verschwinden von selbst.
+      // Die Sprechbewegung des Mundes endet nach der üblichen Lesezeit, auch wenn die Blase noch steht.
+      const talkMs = opts.dur || clamp(900 + text.replace(/<[^>]+>/g, '').length * 52, 1700, 8500);
       let done = false;
       const finish = () => {
         if (done) return; done = true;
-        clearTimeout(t);
+        clearTimeout(t); clearTimeout(talkT);
         stopBabble();
         if (el) el.classList.remove('talking');
         b.remove();
-        skipFn = null;
+        if (skipFn === finish) skipFn = null; // nicht die Zuständigkeit einer neueren Blase löschen
         setTimeout(resolve, 90);
       };
-      const t = setTimeout(finish, dur);
+      const talkT = setTimeout(() => { if (el) el.classList.remove('talking'); }, talkMs);
+      const t = opts.dur ? setTimeout(finish, opts.dur) : null;
       skipFn = finish;
     });
   };
@@ -348,7 +352,7 @@
       const finish = () => {
         if (done) return; done = true;
         narrationEl.style.display = 'none';
-        skipFn = null;
+        if (skipFn === finish) skipFn = null;
         setTimeout(resolve, 120);
       };
       skipFn = finish;
@@ -863,7 +867,15 @@
     document.addEventListener('pointerup', onDragEnd);
     document.addEventListener('pointercancel', () => { if (touchDrag && touchDrag.moved) selectItem(null); touchDrag = null; markTarget(null); });
     invEl.addEventListener('contextmenu', (e) => { e.preventDefault(); onInvClick(e, true); });
-    $('bottombar').addEventListener('click', (e) => { if (G.busy && skipFn && !e.target.closest('#choices')) skipFn(); });
+    $('bottombar').addEventListener('click', (e) => {
+      if (Date.now() - lastDragEnd < 350) return; // nur das Loslassen eines gezogenen Gegenstands, kein Weiterklicken
+      if (G.busy && skipFn && !e.target.closest('#choices')) skipFn();
+    });
+    // Klick/Tipp in den dunklen Rand neben der Spielfläche schließt die Sprechblase ebenfalls
+    document.addEventListener('click', (e) => {
+      if (e.target !== document.body && e.target !== document.documentElement && e.target.id !== 'game') return;
+      if (G.busy && skipFn && !overlayOpen()) skipFn();
+    });
 
     $('btn-mode').addEventListener('click', (e) => { e.stopPropagation(); setMode(G.mode === 'use' ? 'look' : 'use'); });
     $('btn-notes').addEventListener('click', (e) => { e.stopPropagation(); openNotes(); });
